@@ -4,6 +4,8 @@ on:
   schedule:
     # 00:30 UTC = 08:30 Asia/Shanghai (Beijing Time) every day
     - cron: "30 0 * * *"
+    # Temporary cloud test: 14:20 UTC = 22:20 Asia/Shanghai
+    - cron: "20 14 * * *"
   workflow_dispatch:
 
 jobs:
