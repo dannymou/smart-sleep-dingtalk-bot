@@ -2,31 +2,103 @@ name: Daily Smart Sleep Briefing
 
 on:
   schedule:
-    # 00:30 UTC = 08:30 Asia/Shanghai (Beijing Time) every day
-    - cron: "30 0 * * *"
-    # Temporary cloud test: 14:50 UTC = 22:50 Asia/Shanghai
-    - cron: "50 14 * * *"
+    # Fallback (off-peak): 00:47 UTC = 08:47 Asia/Shanghai
+    # Auto-skips if Cloudflare Workers (08:30) or a manual run already succeeded today
+    - cron: "47 0 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: daily-sleep-briefing
+  cancel-in-progress: false
 
 jobs:
   send-briefing:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check if today's briefing was already sent
+        id: dedup
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import time
+          import urllib.request
+
+          out_path = os.environ["GITHUB_OUTPUT"]
+          if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write("should_run=true\n")
+              print("INFO: Triggered via workflow_dispatch; proceeding with briefing push.")
+              raise SystemExit(0)
+
+          time.sleep(5)
+          tz = dt.timezone(dt.timedelta(hours=8))
+          today = dt.datetime.now(tz).date()
+          repo = os.environ["GITHUB_REPOSITORY"]
+          cur_id = int(os.environ["GITHUB_RUN_ID"])
+          token = os.environ.get("GITHUB_TOKEN", "")
+          url = f"https://api.github.com/repos/{repo}/actions/workflows/daily-sleep-briefing.yml/runs?per_page=20"
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {token}",
+                  "User-Agent": "SmartSleepBriefingBot/1.0",
+              },
+          )
+          should_run = True
+          try:
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              for run in data.get("workflow_runs", []):
+                  if run.get("id") == cur_id:
+                      continue
+                  if run.get("status") != "completed" or run.get("conclusion") != "success":
+                      continue
+                  ts = run.get("run_started_at") or run.get("created_at") or ""
+                  if not ts:
+                      continue
+                  started_bj = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(tz)
+                  if started_bj.date() == today and started_bj.hour >= 7:
+                      print(f"SKIP: Today's briefing already succeeded in run #{run.get('run_number')} ({started_bj.strftime('%Y-%m-%d %H:%M:%S')} CST).")
+                      should_run = False
+                      break
+          except Exception as exc:
+              print(f"WARN: Dedup check failed ({exc}); proceeding to send.")
+
+          with open(out_path, "a", encoding="utf-8") as f:
+              f.write(f"should_run={'true' if should_run else 'false'}\n")
+          PY
+
       - name: Checkout repository
+        if: steps.dedup.outputs.should_run == 'true'
         uses: actions/checkout@v4
 
       - name: Set up Python 3
+        if: steps.dedup.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Generate and push daily smart sleep briefing to DingTalk
+        if: steps.dedup.outputs.should_run == 'true'
         env:
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
           DINGTALK_KEYWORD: ${{ secrets.DINGTALK_KEYWORD }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
