@@ -125,7 +125,7 @@ def parse_briefing_markdown(briefing: str, today: str) -> dict[str, Any]:
 
     items: list[dict[str, str]] = []
     heading_matches = list(
-        re.finditer(r"^####\s*0?([1-9])\s*[｜|]\s*(.+)$", briefing, flags=re.MULTILINE)
+        re.finditer(r"^#{3,4}\s*0?([1-9])\s*[｜|：:.\-—]\s*(.+)$", briefing, flags=re.MULTILINE)
     )
 
     for idx, match in enumerate(heading_matches):
@@ -973,6 +973,16 @@ def render_briefing_poster(
     if not parsed["items"]:
         print("WARN: No items parsed from briefing; skipping poster rendering.", file=sys.stderr)
         return None
+    g_cnt = sum(1 for it in parsed["items"] if it["region"] == "global")
+    c_cnt = sum(1 for it in parsed["items"] if it["region"] == "china")
+    print(
+        f"INFO: Parsed {len(parsed['items'])} item(s) for poster (global={g_cnt}, china={c_cnt})."
+    )
+    if len(parsed["items"]) < 5:
+        print(
+            f"WARN: Expected 5 items for poster but parsed {len(parsed['items'])}.",
+            file=sys.stderr,
+        )
 
     poster_html = build_poster_html(parsed)
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -30,7 +30,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 try:
     from poster import prune_old_posters, render_briefing_poster
@@ -42,10 +42,13 @@ USER_AGENT = (
     "Mozilla/5.0 (compatible; SmartSleepBriefingBot/2.0; +https://github.com)"
 )
 MAX_CHUNK_BYTES = 16000
-HISTORY_RETENTION_DAYS = 45
-HISTORY_DEDUP_DAYS = 30
-HISTORY_MAX_ITEMS = 300
-PROMPT_HISTORY_DAYS = 14
+HISTORY_RETENTION_DAYS = 90
+HISTORY_DEDUP_DAYS = 60
+HISTORY_MIN_DEDUP_DAYS = 30
+HISTORY_MAX_ITEMS = 500
+PROMPT_HISTORY_DAYS = 21
+PROMPT_HISTORY_MAX_ITEMS = 105
+RSS_LIMIT_PER_FEED = 25
 GLOBAL_QUOTA = 3
 CHINA_QUOTA = 2
 GLOBAL_CANDIDATE_LIMIT = 24
@@ -391,7 +394,7 @@ def is_low_value_article(title: str, source: str = "") -> bool:
     return any(pat.search(title) for pat in LOW_VALUE_TITLE_PATTERNS)
 
 
-def fetch_rss_items(limit_per_feed: int = 12) -> list[dict[str, Any]]:
+def fetch_rss_items(limit_per_feed: int = RSS_LIMIT_PER_FEED) -> list[dict[str, Any]]:
     raw_items: list[dict[str, Any]] = []
     filtered_spam = 0
 
@@ -468,21 +471,21 @@ def _select_pool_for_region(
     today_date: dt.date,
 ) -> list[dict[str, Any]]:
     """Deduplicate and round-robin balance candidates for a single region ('global' or 'china')."""
-    recent_30d = filter_history_by_days(history, today_date, HISTORY_DEDUP_DAYS)
-    unseen = [it for it in region_items if not matches_any_history(it, recent_30d)]
+    recent_primary = filter_history_by_days(history, today_date, HISTORY_DEDUP_DAYS)
+    unseen = [it for it in region_items if not matches_any_history(it, recent_primary)]
 
     pool = unseen
     if len(pool) < min_needed:
-        recent_7d = filter_history_by_days(history, today_date, 7)
+        recent_min = filter_history_by_days(history, today_date, HISTORY_MIN_DEDUP_DAYS)
         relaxed = [
             it
             for it in region_items
-            if it not in pool and not matches_any_history(it, recent_7d)
+            if it not in pool and not matches_any_history(it, recent_min)
         ]
         pool = pool + relaxed
         print(
-            f"WARN: Region '{region}' had <{min_needed} unseen candidates in 30d window; "
-            f"relaxed to 7d window -> {len(pool)} candidates."
+            f"WARN: Region '{region}' had <{min_needed} unseen candidates in {HISTORY_DEDUP_DAYS}d window; "
+            f"relaxed to {HISTORY_MIN_DEDUP_DAYS}d window -> {len(pool)} candidates."
         )
 
     by_category: dict[str, list[dict[str, Any]]] = {}
@@ -573,7 +576,7 @@ def build_prompt(
 
     if recent_history:
         hist_lines = []
-        for rec in recent_history[-40:]:
+        for rec in recent_history[-PROMPT_HISTORY_MAX_ITEMS:]:
             label = rec.get("headline_zh") or rec.get("title") or ""
             orig = rec.get("title") or ""
             if label and orig and label != orig:
@@ -817,10 +820,10 @@ def extract_sent_records(
     records: list[dict[str, str]] = []
     seen_urls: set[str] = set()
 
-    # Split briefing by item headings (#### 01 ... #### 05) to pair each headline with its URL
-    sections = re.split(r"(?=^####\s*0?[1-9])", briefing, flags=re.MULTILINE)
+    # Split briefing by item headings (#### 01 ... #### 05, tolerating ### and varied separators)
+    sections = re.split(r"(?=^#{3,4}\s*0?[1-9]\s*[｜|：:.\-—])", briefing, flags=re.MULTILINE)
     for sec in sections:
-        if not re.match(r"^####\s*0?[1-9]", sec.strip()):
+        if not re.match(r"^#{3,4}\s*0?[1-9]\s*[｜|：:.\-—]", sec.strip()):
             continue
         headline_match = re.search(r"^\*\*(.+?)\*\*", sec, flags=re.MULTILINE)
         headline_zh = headline_match.group(1).strip() if headline_match else ""
@@ -869,6 +872,112 @@ def extract_sent_records(
 
     print(f"INFO: Extracted {len(records)} sent briefing item(s) to persist in history.")
     return records
+
+
+def find_briefing_duplicates(
+    briefing: str,
+    candidates: list[dict[str, Any]],
+    history_records: list[dict[str, str]],
+) -> list[str]:
+    """Post-LLM audit: detect any item repeating recent history or another item in the same briefing."""
+    by_canon_url: dict[str, dict[str, Any]] = {}
+    for it in candidates:
+        c_url = canonicalize_url(str(it.get("link", "")))
+        if c_url:
+            by_canon_url[c_url] = it
+
+    issues: list[str] = []
+    seen_today: list[tuple[str, str, str]] = []  # (num, c_url, combined_title)
+
+    sections = re.split(r"(?=^#{3,4}\s*0?[1-9]\s*[｜|：:.\-—])", briefing, flags=re.MULTILINE)
+    for sec in sections:
+        head_m = re.match(r"^#{3,4}\s*0?([1-9])\s*[｜|：:.\-—]", sec.strip())
+        if not head_m:
+            continue
+        num = f"0{head_m.group(1)}"
+        headline_m = re.search(r"^\*\*(.+?)\*\*", sec, flags=re.MULTILINE)
+        headline_zh = headline_m.group(1).strip() if headline_m else ""
+        url_m = re.search(r"\]\((https?://[^\s)]+)\)", sec)
+        url = url_m.group(1).strip() if url_m else ""
+        c_url = canonicalize_url(url)
+        matched = by_canon_url.get(c_url) if c_url else None
+        orig_title = str(matched["title"]) if matched else ""
+
+        # Check against historical records
+        for rec in history_records:
+            rec_url = canonicalize_url(str(rec.get("url", "")))
+            rec_title = str(rec.get("title", ""))
+            rec_zh = str(rec.get("headline_zh", ""))
+            rec_label = rec_zh or rec_title
+            if c_url and rec_url and c_url == rec_url:
+                issues.append(f"第 {num} 条 URL 与历史已推送重复：[{rec.get('date', '')}] {rec_label}")
+                break
+            if headline_zh and (
+                (rec_zh and is_similar_story(headline_zh, rec_zh))
+                or (rec_title and is_similar_story(headline_zh, rec_title))
+            ):
+                issues.append(f"第 {num} 条「{headline_zh}」与历史主题重复：[{rec.get('date', '')}] {rec_label}")
+                break
+            if orig_title and (
+                (rec_title and is_similar_story(orig_title, rec_title))
+                or (rec_zh and is_similar_story(orig_title, rec_zh))
+            ):
+                issues.append(f"第 {num} 条「{headline_zh or orig_title}」与历史原题重复：[{rec.get('date', '')}] {rec_label}")
+                break
+
+        # Check intra-day duplicates within today's 5 items
+        check_title = headline_zh or orig_title
+        for prev_num, prev_url, prev_title in seen_today:
+            if c_url and prev_url and c_url == prev_url:
+                issues.append(f"第 {num} 条与当日第 {prev_num} 条使用相同链接")
+                break
+            if check_title and prev_title and is_similar_story(check_title, prev_title):
+                issues.append(f"第 {num} 条「{check_title}」与当日第 {prev_num} 条「{prev_title}」内容重复")
+                break
+        seen_today.append((num, c_url, check_title))
+
+    return issues
+
+
+def generate_briefing_with_dedup_retry(
+    prompt: str,
+    all_candidates: list[dict[str, Any]],
+    recent_dedup_history: list[dict[str, str]],
+    llm_fn: Callable[[str], str],
+) -> str:
+    """Call the LLM and verify output has zero historical or intra-day duplicates; retry once if needed."""
+    briefing = llm_fn(prompt)
+    issues = find_briefing_duplicates(briefing, all_candidates, recent_dedup_history)
+    if not issues:
+        print("INFO: Post-LLM dedup audit passed (0 historical or intra-day duplicates).")
+        return briefing
+
+    print(
+        "WARN: Post-LLM dedup audit detected duplicate(s); retrying once:\n  - "
+        + "\n  - ".join(issues),
+        file=sys.stderr,
+    )
+    correction = (
+        "\n\n【重要修正要求】你刚才生成的初稿触发了重复拦截，存在以下问题：\n"
+        + "\n".join(f"- {issue}" for issue in issues)
+        + "\n\n请立刻重写完整简报：彻底替换上述重复条目，从对应的 A 池（国际）或 B 池（中国国内）中挑选完全未推送过的新条目，"
+        "保持严格 3 条国际前沿 + 2 条中国国内，且严格遵守原有模板格式。"
+    )
+    try:
+        retried = llm_fn(prompt + correction)
+        retry_issues = find_briefing_duplicates(retried, all_candidates, recent_dedup_history)
+        if len(retry_issues) < len(issues):
+            print(
+                f"INFO: Retry improved dedup audit ({len(issues)} -> {len(retry_issues)} issue(s))."
+            )
+            return retried
+        print(
+            f"WARN: Retry still had {len(retry_issues)} duplicate issue(s); keeping best result.",
+            file=sys.stderr,
+        )
+    except Exception as exc:
+        print(f"WARN: Dedup retry failed ({exc}); keeping initial briefing.", file=sys.stderr)
+    return briefing
 
 
 def build_signed_dingtalk_url(webhook_url: str, secret: str) -> str:
@@ -1098,8 +1207,9 @@ def main() -> int:
     history_path = get_history_path()
     history = load_sent_history(history_path)
     recent_prompt_history = filter_history_by_days(history, today_date, PROMPT_HISTORY_DAYS)
+    recent_dedup_history = filter_history_by_days(history, today_date, HISTORY_DEDUP_DAYS)
 
-    all_rss_items = fetch_rss_items(limit_per_feed=12)
+    all_rss_items = fetch_rss_items(limit_per_feed=RSS_LIMIT_PER_FEED)
     global_candidates, china_candidates = select_fresh_candidates(
         all_rss_items, history, today_date
     )
@@ -1118,14 +1228,27 @@ def main() -> int:
 
     briefing = ""
     if deepseek_key:
-        briefing = generate_with_openai_compat(
-            prompt, deepseek_key, "https://api.deepseek.com/v1", deepseek_model
+        briefing = generate_briefing_with_dedup_retry(
+            prompt,
+            all_candidates,
+            recent_dedup_history,
+            lambda p: generate_with_openai_compat(
+                p, deepseek_key, "https://api.deepseek.com/v1", deepseek_model
+            ),
         )
     elif gemini_key:
-        briefing = generate_with_gemini(prompt, gemini_key, gemini_model)
+        briefing = generate_briefing_with_dedup_retry(
+            prompt,
+            all_candidates,
+            recent_dedup_history,
+            lambda p: generate_with_gemini(p, gemini_key, gemini_model),
+        )
     elif openai_key:
-        briefing = generate_with_openai_compat(
-            prompt, openai_key, openai_base, openai_model
+        briefing = generate_briefing_with_dedup_retry(
+            prompt,
+            all_candidates,
+            recent_dedup_history,
+            lambda p: generate_with_openai_compat(p, openai_key, openai_base, openai_model),
         )
     else:
         print("WARN: No LLM API key set; using RSS fallback.")
