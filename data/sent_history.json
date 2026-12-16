@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:30:56+08:00",
-  "count": 5,
+  "updated_at": "2026-12-16T09:53:59+08:00",
+  "count": 10,
   "items": [
     {
       "date": "2026-12-16",
@@ -41,6 +41,51 @@
       "source": "Sleep Review",
       "category": "Patents & FDA Clearance",
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOb2ZnZkROVEt4LWFaa2xoSXRNSEZ4SkNSQVFZck5XU0JoVTAxN0xfbjFLNUhSdlN0WC0wZXRIWHljSDNzTjdBakNjanF1Ulh0NnFDZXA5QmNIRkMxME5KNUtoR2pxc0tUdXQyTlIxRTJZOFNwVkhzUzJ0c21qanM0YW1LeUtjZGdaS1IyQ081TzZ2elh6SUhzUkNmcGQzU1hmcU54MlNTTUUwNTNTUHNiYw"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "global",
+      "headline_zh": "飞利浦 FDA 483 或推迟 CPAP 回归，Altis 面罩同步上市",
+      "title": "Philips FDA Form 483 May Delay CPAP Return, Altis Mask Launches - Medical Device and Diagnostic industry",
+      "source": "Medical Device and Diagnostic industry",
+      "category": "Patents & FDA Clearance",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOLUJCQnozb3d3ODFadXBTVnlyQ1VYZlB2M0xPbzVlNnlJb2pBTmtrbi05SjY0VFRGOFNTN3lFVFJSZWZHTEpmRnFYVG9ZQjc4WXpEVHNvcXFZdlZBM0h6N0YyRFRxaGVFUjNuQVpuelVCcjFKMnF6UktwMDVRNkJqV1Z4bWpDTWZ6aXVUWjN3"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "global",
+      "headline_zh": "Eversana 与 Apnimed 合作推进睡眠呼吸暂停口服候选药",
+      "title": "Eversana, Apnimed Partner on Sleep Apnea Pill Candidate - Respiratory Therapy",
+      "source": "Respiratory Therapy",
+      "category": "Sleep Startups & Funding",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQd1RmZ2Y0SmhNWHRVVW9jYTkwMmw0dm9zQXJwMGM4T2VjQnk0bGVsNFhOTDU2azV3bFZob0JZTjJuQVhuYVlGc1pla3ZPOXFsaXBGcWlvMlFjSDBiUHpIRU0yX2J5eE8zekFMdlpJdDdQS3BRc2djbkdlVE94bWJrX1BybDdUSzhJZGl3cGU1blhWYkY1SHpHSTRYc3Vzak9YRlFrT0Rsc19fbF9Ec2xqci1WaWJmNFFoalpwTk5QblByQ3JGMGRwcFRVUThmdGhtWE0yT3VXU3E"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "global",
+      "headline_zh": "AxiLab 将于 CES 2027 发布 raizz Band 无屏过夜传感手环",
+      "title": "AxiLab to Introduce raizz Band at CES 2027, Highlighting Screen-Free Design and Overnight Sensing Technology - IT Business Net",
+      "source": "IT Business Net",
+      "category": "Sleep Science & Market Trends",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMFhXdnpxWDRuck9rNHdXYzhOdFM2T1ViV2cwMTMwT192Z1JTZHFMNTI1dURyc0VseGc4TkgwOHhNM2RoRW5lRmxjZ1Q3cUNjM2N0elBXX3FKejRqUW8xN3VlQlpab3pYZmtfSjRpczdPTE9NMXEweFZoT3BuVGsycy1GdEhCeVlsQWNOUlRTV3AtZnpySzh2Z3pZdTQxTEkyQjdSZk5ybTBWeFBPdWt6Mm55Z1U2X093aUl5LXNudlNOTW5LdDZqYWFNVHAzazBDVE0xN09WM1BZZw"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "china",
+      "headline_zh": "万达酒店及度假村与梦百合发布“0压智能深睡”酒店解决方案",
+      "title": "万达酒店及度假村与梦百合开展战略合作，发布“0压智能深睡”酒店解决方案 - DoNews",
+      "source": "DoNews",
+      "category": "China Smart Sleep Industry",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1xTExQbmFmLWVkMkdIMGhLc0p1Wi1hRWtIaWI3MGtxVzdFeEhGWlBQWnhCeC1OWU1wT29abE1taHYta3I1YmlzbktsaTlSdDJLNVcxZjZnLUNOZThaS2c"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "china",
+      "headline_zh": "从“躺得舒服”到“睡得健康”，智能床如何读懂睡眠？",
+      "title": "从“躺得舒服”到“睡得健康”，智能床如何读懂睡眠？ - 中国家电网",
+      "source": "中国家电网",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RbGItQkhtYWJpRlRsR0gwN0ZZaU53dEpIbHZiQmRVVVpSMXBPYmNlZlRMWjd1dnJORzgxNTFQNGNhaW9VSUVvZ3l4Y1BaRmhpaFVZVQ"
     }
   ]
 }
