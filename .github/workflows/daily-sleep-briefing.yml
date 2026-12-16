@@ -91,7 +91,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install CJK fonts for summary poster rendering
+        if: steps.dedup.outputs.should_run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+
       - name: Generate and push daily smart sleep briefing to DingTalk
+        id: generate
         if: steps.dedup.outputs.should_run == 'true'
         env:
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
@@ -106,16 +113,28 @@ jobs:
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL || 'gpt-4o-mini' }}
         run: python3 main.py
 
-      - name: Save sent briefing history for cross-day deduplication
+      - name: Save sent briefing history and daily poster image
+        id: commit_assets
         if: steps.dedup.outputs.should_run == 'true'
         run: |
-          if [ -n "$(git status --porcelain data/sent_history.json)" ]; then
+          if [ -n "$(git status --porcelain data/sent_history.json posters)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/sent_history.json
-            git commit -m "chore: record sent briefing history [skip ci]"
+            git add -A data/sent_history.json posters
+            git commit -m "chore: record sent briefing history and daily poster [skip ci]"
             git pull --rebase origin main || true
             git push origin HEAD:main
           else
-            echo "INFO: No history changes to commit."
+            echo "INFO: No history or poster changes to commit."
           fi
+          echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Push daily summary poster image to DingTalk
+        if: steps.dedup.outputs.should_run == 'true' && steps.generate.outputs.poster_path != ''
+        env:
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          DINGTALK_KEYWORD: ${{ secrets.DINGTALK_KEYWORD }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          POSTER_COMMIT_SHA: ${{ steps.commit_assets.outputs.commit_sha }}
+        run: python3 main.py --send-poster "${{ steps.generate.outputs.poster_path }}"
