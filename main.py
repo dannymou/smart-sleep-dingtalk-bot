@@ -32,6 +32,12 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
+try:
+    from poster import prune_old_posters, render_briefing_poster
+except Exception:
+    prune_old_posters = None  # type: ignore[assignment]
+    render_briefing_poster = None  # type: ignore[assignment]
+
 USER_AGENT = (
     "Mozilla/5.0 (compatible; SmartSleepBriefingBot/2.0; +https://github.com)"
 )
@@ -46,6 +52,7 @@ GLOBAL_CANDIDATE_LIMIT = 24
 CHINA_CANDIDATE_LIMIT = 18
 
 DEFAULT_HISTORY_PATH = Path(__file__).resolve().with_name("data") / "sent_history.json"
+DEFAULT_POSTERS_DIR = Path(__file__).resolve().with_name("posters")
 
 # Negative search operators to suppress shopping-guide / AI-generated FAQ spam in China Google News feeds
 _CN_NEG = "+-FAQ+-%E6%94%BB%E7%95%A5+-%E9%A2%84%E7%AE%97+-%E5%80%BC%E5%BE%97%E4%B9%B0+-%E6%80%8E%E4%B9%88%E9%80%89+-%E9%81%BF%E5%9D%91+-%E5%8F%8C11"
@@ -924,6 +931,136 @@ def send_to_dingtalk(webhook_url: str, secret: str, keyword: str, content: str) 
     print(f"OK: Sent {len(chunks)} DingTalk markdown message(s) for '{base_title}'.")
 
 
+def _write_github_output(key: str, value: str) -> None:
+    out_path = os.environ.get("GITHUB_OUTPUT", "").strip()
+    if not out_path:
+        return
+    try:
+        with open(out_path, "a", encoding="utf-8") as f:
+            f.write(f"{key}={value}\n")
+    except Exception as exc:
+        print(f"WARN: Failed writing GITHUB_OUTPUT ({key}): {exc}", file=sys.stderr)
+
+
+def _url_is_reachable(url: str, timeout: int = 10) -> bool:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT}, method="HEAD")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return 200 <= resp.status < 300
+    except Exception:
+        return False
+
+
+def resolve_poster_public_url(
+    rel_path: str,
+    repo: str,
+    sha: str,
+    custom_base: str = "",
+) -> str:
+    """Resolve a public CDN URL for a committed poster PNG, waiting briefly for CDN warmup."""
+    clean_rel = rel_path.lstrip("/")
+    if custom_base:
+        return f"{custom_base.rstrip('/')}/{clean_rel}"
+
+    ref = sha or "main"
+    jsdelivr_url = f"https://cdn.jsdelivr.net/gh/{repo}@{ref}/{clean_rel}"
+    raw_url = f"https://raw.githubusercontent.com/{repo}/{ref}/{clean_rel}"
+
+    for attempt in range(1, 5):
+        if _url_is_reachable(jsdelivr_url):
+            print(f"INFO: Verified jsDelivr poster URL (attempt {attempt}): {jsdelivr_url}")
+            return jsdelivr_url
+        if attempt < 4:
+            time.sleep(2.5)
+
+    print(
+        f"WARN: jsDelivr URL not immediately reachable; falling back to raw GitHub URL: {raw_url}",
+        file=sys.stderr,
+    )
+    return raw_url
+
+
+def send_poster_to_dingtalk(
+    webhook_url: str,
+    secret: str,
+    keyword: str,
+    image_url: str,
+    today: str,
+) -> None:
+    base_title = f"🖼️ 全球智能睡眠每日海报 · {today}"
+    if keyword and keyword not in base_title:
+        base_title = f"{keyword} | {base_title}"[:64]
+
+    keyword_line = (
+        f"> 📡 {keyword} ｜ 一图速览今日 **5** 条高价值情报（{GLOBAL_QUOTA} 国际 + {CHINA_QUOTA} 国内）"
+        if keyword
+        else f"> 📡 一图速览今日 **5** 条高价值情报（{GLOBAL_QUOTA} 国际 + {CHINA_QUOTA} 国内）"
+    )
+    body = (
+        f"### 🖼️ 全球智能睡眠每日简报海报 · {today}\n\n"
+        f"{keyword_line}\n\n"
+        f"![全球智能睡眠每日简报海报 · {today}]({image_url})\n\n"
+        f"🔗 [点击查看高清原图（支持长按保存转发）]({image_url})"
+    )
+
+    url = build_signed_dingtalk_url(webhook_url, secret)
+    payload = {
+        "msgtype": "markdown",
+        "markdown": {"title": base_title, "text": body},
+    }
+    result = http_json_post(url, payload, timeout=20)
+    if result.get("errcode") != 0:
+        raise RuntimeError(f"DingTalk API error (poster): {result}")
+    print(f"OK: Sent DingTalk poster message for '{base_title}' -> {image_url}")
+
+
+def _generate_poster_safe(briefing: str, today: str, today_date: dt.date) -> Path | None:
+    if os.environ.get("ENABLE_POSTER", "true").strip().lower() in {"0", "false", "no"}:
+        print("INFO: Poster generation disabled via ENABLE_POSTER.")
+        return None
+    if render_briefing_poster is None:
+        print("WARN: poster module unavailable; skipping poster generation.", file=sys.stderr)
+        return None
+    poster_path = DEFAULT_POSTERS_DIR / f"briefing-{today}.png"
+    try:
+        rendered = render_briefing_poster(briefing, today, poster_path)
+        if rendered and prune_old_posters is not None:
+            prune_old_posters(DEFAULT_POSTERS_DIR, today_date)
+        return rendered
+    except Exception as exc:
+        print(f"WARN: Failed generating summary poster: {exc}", file=sys.stderr)
+        return None
+
+
+def _run_send_poster_mode(rel_path: str) -> int:
+    load_local_dotenv()
+    webhook_url = os.environ.get("DINGTALK_WEBHOOK", "").strip()
+    secret = os.environ.get("DINGTALK_SECRET", "").strip()
+    keyword = os.environ.get("DINGTALK_KEYWORD", "智能推送全球智能数据").strip()
+    if not webhook_url:
+        print("ERROR: Missing environment variable DINGTALK_WEBHOOK", file=sys.stderr)
+        return 1
+
+    today = beijing_today_str()
+    direct_url = os.environ.get("POSTER_IMAGE_URL", "").strip()
+    if direct_url:
+        image_url = direct_url
+    else:
+        repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+        sha = os.environ.get("POSTER_COMMIT_SHA", "").strip()
+        custom_base = os.environ.get("POSTER_PUBLIC_BASE_URL", "").strip()
+        if not repo and not custom_base:
+            print(
+                "ERROR: Missing GITHUB_REPOSITORY or POSTER_IMAGE_URL for poster push.",
+                file=sys.stderr,
+            )
+            return 1
+        image_url = resolve_poster_public_url(rel_path, repo, sha, custom_base)
+
+    send_poster_to_dingtalk(webhook_url, secret, keyword, image_url, today)
+    return 0
+
+
 def load_local_dotenv() -> None:
     """Load local .env file (gitignored) when running locally for testing."""
     env_path = Path(__file__).resolve().with_name(".env")
@@ -941,6 +1078,9 @@ def load_local_dotenv() -> None:
 
 
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "--send-poster":
+        return _run_send_poster_mode(sys.argv[2])
+
     load_local_dotenv()
     webhook_url = os.environ.get("DINGTALK_WEBHOOK", "").strip()
     secret = os.environ.get("DINGTALK_SECRET", "").strip()
@@ -999,6 +1139,9 @@ def main() -> int:
         extracted = extract_sent_records(briefing, all_candidates, today)
         print(f"\n--- DRY RUN EXTRACTED HISTORY ({len(extracted)} items) ---")
         print(json.dumps(extracted, ensure_ascii=False, indent=2))
+        rendered_poster = _generate_poster_safe(briefing, today, today_date)
+        if rendered_poster:
+            print(f"\n--- DRY RUN POSTER ---\n{rendered_poster}")
         return 0
 
     send_to_dingtalk(webhook_url, secret, keyword, briefing)
@@ -1006,6 +1149,14 @@ def main() -> int:
     sent_records = extract_sent_records(briefing, all_candidates, today)
     if sent_records:
         save_sent_history(history_path, history + sent_records, today_date)
+
+    rendered_poster = _generate_poster_safe(briefing, today, today_date)
+    if rendered_poster:
+        rel_poster = f"posters/{rendered_poster.name}"
+        _write_github_output("poster_path", rel_poster)
+        direct_url = os.environ.get("POSTER_IMAGE_URL", "").strip()
+        if direct_url:
+            send_poster_to_dingtalk(webhook_url, secret, keyword, direct_url, today)
     return 0
 
 
