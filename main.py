@@ -4,7 +4,8 @@ Global Smart Sleep Daily Briefing -> DingTalk Bot (Cloud / GitHub Actions Editio
 
 Zero external dependencies (Python 3 standard library only).
 Features:
-  - 10 global multi-region RSS feeds (US/EU, China, Japan/Korea, patents, FDA, startups, clinical)
+  - 11 global + China multi-region RSS feeds (US/EU, China domestic industry/brands/medical/patents, Japan/Korea, FDA, startups)
+  - Built-in SEO/advertorial spam filtering + dual-pool region balancing (strict 3 Global + 2 China domestic daily quota)
   - Persistent cross-day deduplication via data/sent_history.json (URL + title + fuzzy story match)
   - Negative history constraints injected into LLM prompt so every day's 5 items are fresh & distinct
   - Supports DeepSeek / Gemini (with Google Search Grounding) / any OpenAI-compatible API / RSS fallback
@@ -39,52 +40,84 @@ HISTORY_RETENTION_DAYS = 45
 HISTORY_DEDUP_DAYS = 30
 HISTORY_MAX_ITEMS = 300
 PROMPT_HISTORY_DAYS = 14
-PROMPT_CANDIDATE_LIMIT = 40
+GLOBAL_QUOTA = 3
+CHINA_QUOTA = 2
+GLOBAL_CANDIDATE_LIMIT = 24
+CHINA_CANDIDATE_LIMIT = 18
 
 DEFAULT_HISTORY_PATH = Path(__file__).resolve().with_name("data") / "sent_history.json"
 
-# 10 diversified global RSS feeds covering leaders, products, sensors, patents, FDA, startups, China & JP/KR
+# Negative search operators to suppress shopping-guide / AI-generated FAQ spam in China Google News feeds
+_CN_NEG = "+-FAQ+-%E6%94%BB%E7%95%A5+-%E9%A2%84%E7%AE%97+-%E5%80%BC%E5%BE%97%E4%B9%B0+-%E6%80%8E%E4%B9%88%E9%80%89+-%E9%81%BF%E5%9D%91+-%E5%8F%8C11"
+
+# 11 diversified RSS feeds partitioned by region ("global" vs "china")
 RSS_FEEDS = [
     (
+        "global",
         "Global Sleep Leaders",
         "https://news.google.com/rss/search?q=(%22Eight+Sleep%22+OR+%22Oura+Ring%22+OR+%22Sleep+Number%22+OR+%22Withings%22+OR+%22ResMed%22+OR+%22Whoop%22+OR+%22Garmin%22)+sleep+when:14d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
+        "global",
         "Smart Beds & Sleep Wearables",
         "https://news.google.com/rss/search?q=(%22smart+mattress%22+OR+%22smart+bed%22+OR+%22sleep+tech%22+OR+%22sleep+wearable%22+OR+%22sleep+tracker%22+OR+%22sleepbuds%22)+when:14d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
+        "global",
         "Sleep Sensors, Radar & EEG AI",
         "https://news.google.com/rss/search?q=(%22sleep+sensor%22+OR+%22sleep+monitoring%22+OR+%22contactless+sleep%22+OR+%22radar+sleep%22+OR+%22EEG+sleep%22+OR+%22sleep+staging%22+AI)+when:30d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
+        "global",
         "Patents & FDA Clearance",
         "https://news.google.com/rss/search?q=(%22sleep+patent%22+OR+%22smart+mattress+patent%22+OR+%22sleep+apnea%22+FDA+OR+%22insomnia%22+FDA+OR+%22sleep+therapy%22+clearance)+when:30d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
+        "global",
         "Sleep Startups & Funding",
         "https://news.google.com/rss/search?q=(%22sleep+tech%22+OR+%22sleep+startup%22+OR+%22smart+mattress%22+OR+%22sleep+apnea%22)+(funding+OR+raises+OR+launch+OR+unveils+OR+acquisition)+when:30d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
-        "China Smart Sleep Industry",
-        "https://news.google.com/rss/search?q=(%22%E6%99%BA%E8%83%BD%E7%9D%A1%E7%9C%A0%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E5%8A%A9%E7%9C%A0%E7%A7%91%E6%8A%80%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%9B%91%E6%B5%8B%22)+when:30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-    ),
-    (
-        "China Leading Sleep Brands",
-        "https://news.google.com/rss/search?q=(%22%E6%85%95%E6%80%9D%22+OR+%22%E5%96%9C%E4%B8%B4%E9%97%A8%22+OR+%22%E8%88%92%E7%A6%8F%E5%BE%B7%22+OR+%22%E6%A2%A6%E7%99%BE%E5%90%88%22+OR+%22%E9%A1%BE%E5%AE%B6%22+OR+%22%E5%8D%8E%E4%B8%BA%22+OR+%22%E5%B0%8F%E7%B1%B3%22)+(%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%9B%91%E6%B5%8B%22+OR+%22%E5%8A%A9%E7%9C%A0%22)+when:30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-    ),
-    (
-        "China Sleep Patents & Clinical",
-        "https://news.google.com/rss/search?q=(%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%9B%91%E6%B5%8B%22+OR+%22%E5%8A%A9%E7%9C%A0%22)+(%22%E4%B8%93%E5%88%A9%22+OR+%22%E4%B8%B4%E5%BA%8A%22+OR+%22%E5%8C%BB%E7%96%97%E5%99%A8%E6%A2%B0%22+OR+%22%E6%A0%87%E5%87%86%22)+when:30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-    ),
-    (
+        "global",
         "Japan & Korea Sleep Tech",
         "https://news.google.com/rss/search?q=(%22Paramount+Bed%22+OR+%22%E3%83%91%E3%83%A9%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%88%E3%83%99%E3%83%83%E3%83%89%22+OR+%22%E3%82%B9%E3%83%AA%E3%83%BC%E3%83%97%E3%83%86%E3%83%83%E3%82%AF%22+OR+(%22Samsung%22+%22sleep+apnea%22)+OR+(%22sleep+tech%22+(Japan+OR+Korea)))+when:30d&hl=en-US&gl=US&ceid=US:en",
     ),
     (
+        "global",
         "Sleep Science & Market Trends",
         "https://news.google.com/rss/search?q=(%22sleep+technology%22+market+OR+%22sleep+apnea%22+study+OR+%22circadian%22+wearable+OR+%22sleep+innovation%22)+when:21d&hl=en-US&gl=US&ceid=US:en",
     ),
+    (
+        "china",
+        "China Smart Sleep Industry",
+        f"https://news.google.com/rss/search?q=(%22%E6%99%BA%E8%83%BD%E7%9D%A1%E7%9C%A0%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%A7%91%E6%8A%80%22+OR+%22%E5%8A%A9%E7%9C%A0%E7%A7%91%E6%8A%80%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%BB%8F%E6%B5%8E%22)+(%E5%8F%91%E5%B8%83+OR+%E8%9E%8D%E8%B5%84+OR+%E5%90%88%E4%BD%9C+OR+%E5%8D%87%E7%BA%A7+OR+%E8%B6%8B%E5%8A%BF+OR+%E6%8A%A5%E5%91%8A+OR+%E5%B1%95%E4%BC%9A+OR+AI){_CN_NEG}+when:30d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+    ),
+    (
+        "china",
+        "China Leading Sleep Brands",
+        f"https://news.google.com/rss/search?q=(%22%E6%85%95%E6%80%9D%22+OR+%22%E5%96%9C%E4%B8%B4%E9%97%A8%22+OR+%22%E9%BA%92%E7%9B%9B%E7%A7%91%E6%8A%80%22+OR+%22%E8%88%92%E7%A6%8F%E5%BE%B7%22+OR+%22%E6%A2%A6%E7%99%BE%E5%90%88%22+OR+%22%E8%B6%A3%E7%9D%A1%E7%A7%91%E6%8A%80%22+OR+%22%E9%A1%BE%E5%AE%B6%22+OR+%22%E8%88%92%E8%BE%BE%22+OR+%22%E5%8D%9A%E5%AE%9E%E7%BB%93%22)+(%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E7%9D%A1%E7%9C%A0%22+OR+%22%E5%8A%A9%E7%9C%A0%22){_CN_NEG}+when:45d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+    ),
+    (
+        "china",
+        "China Sleep Wearables & Medical",
+        f"https://news.google.com/rss/search?q=(%22%E5%8D%8E%E4%B8%BA%22+OR+%22%E5%B0%8F%E7%B1%B3%22+OR+%22%E9%B1%BC%E8%B7%83%22+OR+%22%E6%80%A1%E5%92%8C%E5%98%89%E4%B8%9A%22+OR+%22%E7%91%9E%E8%BF%88%E7%89%B9%22+OR+%22%E8%84%91%E6%9C%BA%E6%8E%A5%E5%8F%A3%22+OR+%22%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E8%BE%BE%22+OR+%22%E6%9F%94%E6%80%A7%E4%BC%A0%E6%84%9F%22)+(%22%E7%9D%A1%E7%9C%A0%E7%9B%91%E6%B5%8B%22+OR+%22%E7%9D%A1%E7%9C%A0%E5%91%BC%E5%90%B8%E6%9A%82%E5%81%9C%22+OR+%22%E5%91%BC%E5%90%B8%E6%9C%BA%22+OR+%22%E5%8A%A9%E7%9C%A0%22+OR+%22%E7%9D%A1%E7%9C%A0%E5%88%86%E6%9C%9F%22){_CN_NEG}+when:45d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+    ),
+    (
+        "china",
+        "China Sleep Patents & Clinical",
+        f"https://news.google.com/rss/search?q=(%22%E6%99%BA%E8%83%BD%E5%BA%8A%22+OR+%22%E6%99%BA%E8%83%BD%E5%BA%8A%E5%9E%AB%22+OR+%22%E7%9D%A1%E7%9C%A0%E7%9B%91%E6%B5%8B%22+OR+%22%E7%9D%A1%E7%9C%A0%E5%91%BC%E5%90%B8%E6%9A%82%E5%81%9C%22+OR+%22%E5%8A%A9%E7%9C%A0%22)+(%22%E4%B8%93%E5%88%A9%22+OR+%22%E8%8D%AF%E7%9B%91%E5%B1%80%22+OR+%22%E5%8C%BB%E7%96%97%E5%99%A8%E6%A2%B0%22+OR+%22%E6%B3%A8%E5%86%8C%E8%AF%81%22+OR+%22%E4%B8%B4%E5%BA%8A%22+OR+%22%E8%9E%8D%E8%B5%84%22+OR+%22%E6%A0%87%E5%87%86%22+OR+%22%E7%A0%94%E7%A9%B6%E6%89%80%22){_CN_NEG}+when:45d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+    ),
+]
+
+# Patterns for filtering out low-value SEO shopping guides, advertorials, and non-industry clickbait
+LOW_VALUE_TITLE_PATTERNS = [
+    re.compile(r"\+\s*faq\b", re.IGNORECASE),
+    re.compile(r"3个维度|三档方案|3档方案|直接抄|拆穿真相|说清真相|说清残酷真相|说透真相"),
+    re.compile(r"值得买吗|怎么选[？?]|预算内|以旧换新补贴叠加攻略|避坑指南|选购攻略|双11.*预算"),
+    re.compile(r"网红.*零食|助眠软糖|儿童褪黑素|睡前吃什么|睡个好觉.*健康科普"),
+    re.compile(r"司法拍卖|重点专科通过终期验收"),
+    re.compile(r"\b(coupon code|promo code|discount code|black friday deals?)\b", re.IGNORECASE),
+    re.compile(r"妙佑医疗国际|mayo clinic", re.IGNORECASE),
 ]
 
 EN_STOPWORDS = {
@@ -341,10 +374,21 @@ def http_json_post(
     raise last_exc
 
 
+def is_low_value_article(title: str, source: str = "") -> bool:
+    """Filter out obvious SEO shopping guides, advertorials, and stub titles."""
+    cleaned = strip_media_suffix(title)
+    if len(cleaned) < 8:
+        return True
+    if source and cleaned.strip().lower() == source.strip().lower():
+        return True
+    return any(pat.search(title) for pat in LOW_VALUE_TITLE_PATTERNS)
+
+
 def fetch_rss_items(limit_per_feed: int = 12) -> list[dict[str, Any]]:
     raw_items: list[dict[str, Any]] = []
+    filtered_spam = 0
 
-    for category, feed_url in RSS_FEEDS:
+    for region, category, feed_url in RSS_FEEDS:
         try:
             req = urllib.request.Request(feed_url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=20) as resp:
@@ -367,8 +411,12 @@ def fetch_rss_items(limit_per_feed: int = 12) -> list[dict[str, Any]]:
             )
             if not title or not link:
                 continue
+            if is_low_value_article(title, source):
+                filtered_spam += 1
+                continue
             raw_items.append(
                 {
+                    "region": region,
                     "category": category,
                     "title": title,
                     "source": source,
@@ -394,47 +442,50 @@ def fetch_rss_items(limit_per_feed: int = 12) -> list[dict[str, Any]]:
         seen_urls.add(c_url)
         deduped.append(it)
 
+    global_cnt = sum(1 for it in deduped if it["region"] == "global")
+    china_cnt = sum(1 for it in deduped if it["region"] == "china")
     print(
-        f"INFO: Fetched {len(raw_items)} raw RSS items across {len(RSS_FEEDS)} feeds -> {len(deduped)} unique stories."
+        f"INFO: Fetched {len(raw_items)} raw RSS items (filtered {filtered_spam} low-value/SEO items) "
+        f"across {len(RSS_FEEDS)} feeds -> {len(deduped)} unique stories "
+        f"(global={global_cnt}, china={china_cnt})."
     )
     return deduped
 
 
-def select_fresh_candidates(
-    all_items: list[dict[str, Any]],
+def _select_pool_for_region(
+    region_items: list[dict[str, Any]],
+    region: str,
+    min_needed: int,
+    max_candidates: int,
     history: list[dict[str, str]],
     today_date: dt.date,
-    max_candidates: int = PROMPT_CANDIDATE_LIMIT,
 ) -> list[dict[str, Any]]:
-    """Filter out already-sent stories (30d window) and balance fresh items across categories."""
+    """Deduplicate and round-robin balance candidates for a single region ('global' or 'china')."""
     recent_30d = filter_history_by_days(history, today_date, HISTORY_DEDUP_DAYS)
-    unseen = [it for it in all_items if not matches_any_history(it, recent_30d)]
-    print(
-        f"INFO: After 30-day cross-day dedup ({len(recent_30d)} historical items): {len(unseen)} brand-new unseen candidates."
-    )
+    unseen = [it for it in region_items if not matches_any_history(it, recent_30d)]
 
     pool = unseen
-    if len(pool) < 5:
-        # Graceful fallback if the entire industry had <5 unseen stories in 30 days:
-        # relax to 7-day exclusion so the daily push still succeeds without repeating this week's items.
+    if len(pool) < min_needed:
         recent_7d = filter_history_by_days(history, today_date, 7)
         relaxed = [
             it
-            for it in all_items
+            for it in region_items
             if it not in pool and not matches_any_history(it, recent_7d)
         ]
         pool = pool + relaxed
         print(
-            f"WARN: Fewer than 5 unseen candidates in 30d window; relaxed to 7d window -> {len(pool)} candidates."
+            f"WARN: Region '{region}' had <{min_needed} unseen candidates in 30d window; "
+            f"relaxed to 7d window -> {len(pool)} candidates."
         )
 
-    # Round-robin across categories (each already newest-first) to guarantee global + topic diversity
     by_category: dict[str, list[dict[str, Any]]] = {}
     for it in pool:
         by_category.setdefault(it["category"], []).append(it)
 
     selected: list[dict[str, Any]] = []
-    cat_order = [cat for cat, _ in RSS_FEEDS if cat in by_category]
+    cat_order = [
+        cat for reg, cat, _ in RSS_FEEDS if reg == region and cat in by_category
+    ]
     idx = 0
     while len(selected) < max_candidates and cat_order:
         next_order: list[str] = []
@@ -449,26 +500,68 @@ def select_fresh_candidates(
         cat_order = next_order
         idx += 1
 
-    # Re-sort final shortlist newest-first so the LLM prioritizes freshest stories
     selected.sort(key=lambda x: x["pub_ts"], reverse=True)
     return selected
+
+
+def select_fresh_candidates(
+    all_items: list[dict[str, Any]],
+    history: list[dict[str, str]],
+    today_date: dt.date,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build two independent fresh candidate pools: Global (for 3 slots) and China (for 2 slots)."""
+    global_raw = [it for it in all_items if it.get("region") == "global"]
+    china_raw = [it for it in all_items if it.get("region") == "china"]
+
+    global_pool = _select_pool_for_region(
+        global_raw,
+        region="global",
+        min_needed=GLOBAL_QUOTA,
+        max_candidates=GLOBAL_CANDIDATE_LIMIT,
+        history=history,
+        today_date=today_date,
+    )
+    china_pool = _select_pool_for_region(
+        china_raw,
+        region="china",
+        min_needed=CHINA_QUOTA,
+        max_candidates=CHINA_CANDIDATE_LIMIT,
+        history=history,
+        today_date=today_date,
+    )
+    print(
+        f"INFO: Candidate pools ready after cross-day dedup -> "
+        f"global={len(global_pool)} (quota {GLOBAL_QUOTA}), "
+        f"china={len(china_pool)} (quota {CHINA_QUOTA})."
+    )
+    return global_pool, china_pool
 
 
 def build_prompt(
     today: str,
     keyword: str,
-    rss_items: list[dict[str, Any]],
+    global_items: list[dict[str, Any]],
+    china_items: list[dict[str, Any]],
     recent_history: list[dict[str, str]],
 ) -> str:
-    candidate_lines = []
-    for idx, it in enumerate(rss_items[:PROMPT_CANDIDATE_LIMIT], start=1):
-        candidate_lines.append(
-            f"{idx}. [{it['category']}] {it['title']} | Source: {it['source']} | Date: {it['pub_date']} | URL: {it['link']}"
-        )
-    candidates_block = (
-        "\n".join(candidate_lines)
-        if candidate_lines
-        else "(暂无预抓取条目，请通过实时搜索获取)"
+    global_lines = [
+        f"G{idx}. [{it['category']}] {it['title']} | Source: {it['source']} | Date: {it['pub_date']} | URL: {it['link']}"
+        for idx, it in enumerate(global_items[:GLOBAL_CANDIDATE_LIMIT], start=1)
+    ]
+    global_block = (
+        "\n".join(global_lines)
+        if global_lines
+        else "(暂无国际预抓取条目，请通过实时搜索获取)"
+    )
+
+    china_lines = [
+        f"C{idx}. [{it['category']}] {it['title']} | Source: {it['source']} | Date: {it['pub_date']} | URL: {it['link']}"
+        for idx, it in enumerate(china_items[:CHINA_CANDIDATE_LIMIT], start=1)
+    ]
+    china_block = (
+        "\n".join(china_lines)
+        if china_lines
+        else "(暂无中国国内预抓取条目，请通过实时搜索获取)"
     )
 
     if recent_history:
@@ -485,26 +578,30 @@ def build_prompt(
         history_block = "（暂无历史记录）"
 
     keyword_line = (
-        f"> 📡 {keyword} ｜ 每日精选 **5** 条高价值情报"
+        f"> 📡 {keyword} ｜ 每日精选 **5** 条（{GLOBAL_QUOTA} 条国际前沿 + {CHINA_QUOTA} 条中国国内）"
         if keyword
-        else "> 📡 全球智能睡眠前沿情报 ｜ 每日精选 **5** 条"
+        else f"> 📡 全球智能睡眠前沿情报 ｜ 每日精选 **5** 条（{GLOBAL_QUOTA} 条国际前沿 + {CHINA_QUOTA} 条中国国内）"
     )
 
-    return f"""你是全球智能睡眠（Smart Sleep / Sleep Tech）行业情报分析师。请结合下方**今日全新未推送过的候选资讯列表**（以及如有实时搜索能力时的最新动态），精选 **正好 5 条** 与近期已推送内容**完全不同**的全球智能睡眠高价值动态，直接输出适用于钉钉 Markdown 渲染的精美简报。
+    return f"""你是全球与中国智能睡眠（Smart Sleep / Sleep Tech）行业情报分析师。请结合下方**今日全新未推送过的双池候选资讯**（以及如有实时搜索能力时的最新动态），精选 **正好 5 条** 与近期已推送内容**完全不同**的高价值动态，直接输出适用于钉钉 Markdown 渲染的精美简报。
 
 今日日期：{today}
 
-严格去重与筛选要求：
-1. **每日内容绝不重复**：严禁选取与下方「最近已推送主题」相同的事件、同一产品的同一则发布/融资/评测新闻或同一项专利；若使用实时搜索，同样必须避开已推送主题。
-2. **当日 5 条彼此独立**：今天的 5 条动态必须对应 **5 个不同事件/不同厂商或机构**，严禁 2 条写同一件事。
-3. **优先最新与全球多元**：优先选择发布日期最接近 {today} 的最新资讯，并覆盖欧美、中国、日韩等全球视角，尽量均衡涵盖以下 4 类维度：
-   - 🏢 头部厂家（Eight Sleep、Oura、Sleep Number、ResMed、Withings、Paramount Bed、Samsung、Apple、华为、小米、慕思、喜临门、舒福德、梦百合等合作、融资、战略或临床进展）
-   - ✨ 创新产品（智能控温/自适应床垫、智能床、智能戒指、无感雷达/压电监测、脑电 EEG/神经调控助眠头带等）
-   - 📜 核心专利（智能睡眠传感器、AI 算法、温控或床体结构相关专利动态）
-   - 📈 行业趋势（FDA/医疗器械审批、临床研究、权威市场报告或展会亮点）
-4. **相关性过滤**：剔除与智能睡眠硬件、传感器、AI 算法、专利、医疗器械审批或睡眠科技企业无关的纯消费比价软文、通用减肥药指南或泛养生文章。
-5. **链接必须真实可核验**：优先直接原样使用候选列表中的真实 URL，绝不编造链接或专利号。
-6. 全部整理为流畅的简体中文，保留品牌名、产品型号及专利号原文。
+硬性配额与筛选要求（必须全部满足）：
+1. **严格执行 3+2 国内外配额**：
+   - **01–03（🌍 国际前沿，正好 {GLOBAL_QUOTA} 条）**：从「A 池：国际前沿候选资讯列表」中精选 {GLOBAL_QUOTA} 条，覆盖欧美、日韩等国际头部厂商、创新硬件、传感器/AI 算法、专利、FDA 审批或投融资动态。
+   - **04–05（🇨🇳 中国国内，正好 {CHINA_QUOTA} 条）**：从「B 池：中国国内候选资讯列表」中精选 {CHINA_QUOTA} 条**中国本土高价值行业资讯**，聚焦中国智能睡眠与床垫/智能床品牌（慕思、喜临门、麒盛/舒福德、梦百合、舒达中国、顾家、趣睡等）、国内科技与医疗厂商（华为、小米、鱼跃、怡和嘉业/瑞迈特、博实结等）、国内睡眠脑机接口/毫米波雷达/柔性传感初创、高校/科研院所技术突破、国内专利、NMPA 医疗器械审批、投融资及 B 端酒店/康养战略合作。
+   - **中国国内名额纯度要求**：04–05 两条的主角必须是中国本土企业、科研机构或中国本土市场事件；**严禁**把纯海外药企/海外机构的中文转述报道（例如海外减重药 FDA 试验、海外酒店开业等）充当中国国内名额。
+2. **每日内容绝不重复**：严禁选取与下方「最近已推送主题」相同的事件、同一产品的同一则发布/融资/评测新闻或同一项专利；若使用实时搜索，同样必须避开已推送主题。
+3. **当日 5 条彼此独立**：今天的 5 条动态必须对应 **5 个不同事件/不同厂商或机构**，严禁 2 条写同一件事。
+4. **优先最新与高行业含金量**：优先选择发布日期最接近 {today} 的最新资讯，尽量均衡涵盖以下 4 类维度：
+   - 🏢 头部厂家（战略合作、投融资、财报业务增量、B 端酒店/康养落地）
+   - ✨ 创新产品（智能控温/自适应床垫、智能床、智能戒指/手表、无感雷达/柔性传感、脑电 EEG/脑机接口助眠设备等）
+   - 📜 核心专利（智能睡眠传感器、AI 算法、温控或床体结构专利与科研突破）
+   - 📈 行业趋势（FDA/NMPA 医疗器械审批、临床研究、权威行业报告或展会亮点）
+5. **剔除低价值软文**：严禁选取消费比价导购（如“值得买吗”“预算怎么选”“FAQ”）、普通褪黑素零食科普、与智能睡眠产业无关的会议通稿或股票司法拍卖公告。
+6. **链接必须真实可核验**：优先直接原样使用候选列表中的真实 URL，绝不编造链接或专利号。
+7. 全部整理为流畅的简体中文，保留品牌名、产品型号及专利号原文。
 
 钉钉排版规范（严格遵守，不要输出任何额外解释或代码块包裹）：
 - 严禁使用嵌套圆点列表，每个模块之间必须用空行和 `---` 分割；
@@ -519,6 +616,8 @@ def build_prompt(
 
 ---
 
+### 🌍 国际前沿
+
 #### 01｜🏢 头部厂家 · 简短主题标签
 **一句话新闻主标题**
 
@@ -529,17 +628,34 @@ def build_prompt(
 🔗 [查看原文 · 媒体名](真实URL)
 
 ---
-（依次输出 01 至 05，图标按类型选用 🏢 头部厂家 / ✨ 创新产品 / 📜 核心专利 / 📈 行业趋势）
+（依次输出 01 至 03，图标按类型选用 🏢 头部厂家 / ✨ 创新产品 / 📜 核心专利 / 📈 行业趋势）
+
+### 🇨🇳 中国国内
+
+#### 04｜🏢 头部厂家 · 简短主题标签
+**一句话新闻主标题**
+
+📍 *中国 · 涉及厂家或机构*
+
+1–2 句精炼中文摘要，说明产品亮点、技术/专利创新点、商业合作或行业意义。
+
+🔗 [查看原文 · 媒体名](真实URL)
+
+---
+（依次输出 04 至 05，共 2 条中国国内高价值资讯）
 
 > 💡 **今日趋势小结**
 >
-> 用 1–2 句话提炼当日 5 条情报反映的核心行业方向。
+> 用 1–2 句话提炼当日国际与国内 5 条情报反映的核心行业方向。
 
 最近 {PROMPT_HISTORY_DAYS} 天已推送主题（严禁重复）：
 {history_block}
 
-今日全新候选资讯列表（已按发布时间从新到旧排序并排除历史已发条目）：
-{candidates_block}
+【A 池：国际前沿候选资讯列表（供 01–03 条选取，精选 {GLOBAL_QUOTA} 条）】：
+{global_block}
+
+【B 池：中国国内候选资讯列表（供 04–05 条选取，精选 {CHINA_QUOTA} 条）】：
+{china_block}
 """
 
 
@@ -614,13 +730,16 @@ def generate_with_openai_compat(
 
 
 def generate_rss_fallback(
-    today: str, keyword: str, rss_items: list[dict[str, Any]]
+    today: str,
+    keyword: str,
+    global_items: list[dict[str, Any]],
+    china_items: list[dict[str, Any]],
 ) -> str:
-    """Fallback formatter when no LLM API key is configured."""
+    """Fallback formatter when no LLM API key is configured (preserves 3 Global + 2 China quota)."""
     keyword_line = (
-        f"> 📡 {keyword} ｜ 每日精选 **5** 条（RSS 速递模式）"
+        f"> 📡 {keyword} ｜ 每日精选 **5** 条（{GLOBAL_QUOTA} 条国际前沿 + {CHINA_QUOTA} 条中国国内 · RSS 速递模式）"
         if keyword
-        else "> 📡 全球智能睡眠前沿情报 ｜ 每日精选 **5** 条"
+        else f"> 📡 全球智能睡眠前沿情报 ｜ 每日精选 **5** 条（{GLOBAL_QUOTA} 条国际前沿 + {CHINA_QUOTA} 条中国国内）"
     )
     lines = [
         f"### 🌙 全球智能睡眠每日简报 · {today}",
@@ -630,23 +749,42 @@ def generate_rss_fallback(
         "---",
         "",
     ]
-    selected = rss_items[:5]
-    icons = ["🏢 行业动态", "✨ 产品资讯", "📜 专利前沿", "📈 市场趋势", "🌍 全球动态"]
-    for idx, item in enumerate(selected, start=1):
-        tag = icons[(idx - 1) % len(icons)]
-        lines.extend(
-            [
-                f"#### 0{idx}｜{tag}",
-                f"**{item['title']}**",
-                "",
-                f"📍 *{item['source']} · {item['pub_date'][:16]}*",
-                "",
-                f"🔗 [查看原文 · {item['source']}]({item['link']})",
-                "",
-                "---",
-                "",
-            ]
-        )
+
+    chosen_global = global_items[:GLOBAL_QUOTA]
+    chosen_china = china_items[:CHINA_QUOTA]
+    # Backfill if either region happens to have fewer than its quota
+    if len(chosen_global) < GLOBAL_QUOTA:
+        chosen_china = china_items[: CHINA_QUOTA + (GLOBAL_QUOTA - len(chosen_global))]
+    elif len(chosen_china) < CHINA_QUOTA:
+        chosen_global = global_items[: GLOBAL_QUOTA + (CHINA_QUOTA - len(chosen_china))]
+
+    sections_data = [
+        ("### 🌍 国际前沿", chosen_global, ["🏢 行业动态", "✨ 产品资讯", "📜 专利前沿"]),
+        ("### 🇨🇳 中国国内", chosen_china, ["🏢 国内行业", "✨ 国内创新", "📜 国内专利"]),
+    ]
+
+    item_num = 1
+    for header, bucket, tags in sections_data:
+        if not bucket:
+            continue
+        lines.extend([header, ""])
+        for idx, item in enumerate(bucket):
+            tag = tags[idx % len(tags)]
+            lines.extend(
+                [
+                    f"#### 0{item_num}｜{tag}",
+                    f"**{item['title']}**",
+                    "",
+                    f"📍 *{item['source']} · {item['pub_date'][:16]}*",
+                    "",
+                    f"🔗 [查看原文 · {item['source']}]({item['link']})",
+                    "",
+                    "---",
+                    "",
+                ]
+            )
+            item_num += 1
+
     lines.extend(
         [
             "> 💡 **提示**",
@@ -694,6 +832,7 @@ def extract_sent_records(
         records.append(
             {
                 "date": today,
+                "region": matched["region"] if matched else ("china" if len(records) >= GLOBAL_QUOTA else "global"),
                 "headline_zh": headline_zh,
                 "title": matched["title"] if matched else headline_zh,
                 "source": matched["source"] if matched else "",
@@ -821,8 +960,13 @@ def main() -> int:
     recent_prompt_history = filter_history_by_days(history, today_date, PROMPT_HISTORY_DAYS)
 
     all_rss_items = fetch_rss_items(limit_per_feed=12)
-    fresh_candidates = select_fresh_candidates(all_rss_items, history, today_date)
-    prompt = build_prompt(today, keyword, fresh_candidates, recent_prompt_history)
+    global_candidates, china_candidates = select_fresh_candidates(
+        all_rss_items, history, today_date
+    )
+    all_candidates = global_candidates + china_candidates
+    prompt = build_prompt(
+        today, keyword, global_candidates, china_candidates, recent_prompt_history
+    )
 
     deepseek_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     deepseek_model = os.environ.get("DEEPSEEK_MODEL", "").strip() or "deepseek-chat"
@@ -845,19 +989,21 @@ def main() -> int:
         )
     else:
         print("WARN: No LLM API key set; using RSS fallback.")
-        briefing = generate_rss_fallback(today, keyword, fresh_candidates)
+        briefing = generate_rss_fallback(
+            today, keyword, global_candidates, china_candidates
+        )
 
     if dry_run:
         print("\n--- DRY RUN OUTPUT ---\n")
         print(briefing)
-        extracted = extract_sent_records(briefing, fresh_candidates, today)
+        extracted = extract_sent_records(briefing, all_candidates, today)
         print(f"\n--- DRY RUN EXTRACTED HISTORY ({len(extracted)} items) ---")
         print(json.dumps(extracted, ensure_ascii=False, indent=2))
         return 0
 
     send_to_dingtalk(webhook_url, secret, keyword, briefing)
 
-    sent_records = extract_sent_records(briefing, fresh_candidates, today)
+    sent_records = extract_sent_records(briefing, all_candidates, today)
     if sent_records:
         save_sent_history(history_path, history + sent_records, today_date)
     return 0
