@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T09:53:59+08:00",
-  "count": 10,
+  "updated_at": "2026-12-17T08:31:05+08:00",
+  "count": 15,
   "items": [
     {
       "date": "2026-12-16",
@@ -86,6 +86,51 @@
       "source": "中国家电网",
       "category": "China Sleep Patents & Clinical",
       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5RbGItQkhtYWJpRlRsR0gwN0ZZaU53dEpIbHZiQmRVVVpSMXBPYmNlZlRMWjd1dnJORzgxNTFQNGNhaW9VSUVvZ3l4Y1BaRmhpaFVZVQ"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "global",
+      "headline_zh": "新报告警示“追逐完美睡眠分数”的陷阱",
+      "title": "New Report Highlights the Pitfalls of Chasing the Perfect Sleep Score - Sleep Review",
+      "source": "Sleep Review",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQMkRHVmVDTHlQU054TE9sZ1Q0R1RFMlJqRkVzS2x6ZXBSVVVaVXJucy01Ri1jaER0ZmZMajBvdnhRUjN6Z2VkMk1MWUxRbmZWWmduV1R6MzN4UVJodnBQVUxsZldndjV0ekdaZDczS0dRYkF4WGMtNHg0VlZibWVkcW5YT3plODZ5Zy1HZG1ZRmZkNHU3N2FFSEk2T05YclZncUkxUlE5S2M5SGFHM241cWJ1dWVBYVp3Q3g4NWlvSW15LXhOZER5czcxRVZaaHFuOFhlZHZn"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "global",
+      "headline_zh": "LivaNova 递交两项 FDA PMA 申请，推进神经调控布局",
+      "title": "LivaNova Advances Neuromodulation With Two FDA PMA Submissions - Yahoo Finance",
+      "source": "Yahoo Finance",
+      "category": "Patents & FDA Clearance",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcWFDSEpETm9hQl85N25KN0thNzN1elpCMEZDaG5mSGRuWlk4ckJlOVpwbDVsSF9MZVBLN29lWWVwcmNWa3BLc3NpbjJmWjVXYW85RzFkc3hFTGNzcS1STjhHc3lucnJBeW9pU1pUaGtwWkRQaWhDcUhvbVloZjJiWjRpUDZHM1lZbDA4a0NUcDltVDZ2TnBWX0hpSndrSXU3dGllZw"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "global",
+      "headline_zh": "三星 Galaxy Watch 睡眠呼吸暂停分级功能获韩国批准",
+      "title": "Samsung Gets South Korean Approval for Galaxy Watch Feature That Grades Sleep-Related Breathing Problems - 뉴스1",
+      "source": "뉴스1",
+      "category": "Japan & Korea Sleep Tech",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRT19ZdEJPUnFnMVZlZWZFd1V0cjA4T1hTUnRNZ1BLdGsycmluOVpfMXY5LXdEV3BvbWhrWEJMUC1VN19LSlZlRjhtcTU0ek1fSWh1MEdn"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "china",
+      "headline_zh": "舒达联手中科院计算所发布 AI 睡眠世界模型与 X1 智能床垫",
+      "title": "首发AI睡眠世界模型，舒达X1如何颠覆传统智能床垫？ - 新浪财经",
+      "source": "新浪财经",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxYUVieGRtbjdiTTJyMklyam9JYjBFUEFFRkNETXFBYmpKVWFNMnZ5VWNDSGZ3TGgwbmJ1VG9oQzlfVDlNS3FvUUEweWRGV2xwSzFDR29zdU5KMjlTOHpLS292M2ZmdW5XZlhRaFpYdTFCcTF6WjFQc0V2QVhiMXc"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "china",
+      "headline_zh": "AcceleRest 提出基于腕部加速度计的睡眠分期与呼吸暂停评估新方法",
+      "title": "AcceleRest：基于呼吸运动放大的生理感知掩码自编码器实现腕部加速度计睡眠分期与睡眠呼吸暂停评估 - 生物通",
+      "source": "生物通",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nOHVTcHo0SU1QMW10V2lSTUJRYkgzaFM2NDFBdEFMR3NkNElmUmgySGwxVDFUTlgyWXJmby01N0FpWGxqamQ4b0gxQ1RNVFVMZi1jclBaSVBjQ25qbzRVV2dRY1J3TVVSQVNRNXdB"
     }
   ]
 }
