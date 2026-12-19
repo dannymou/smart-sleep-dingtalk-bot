@@ -6,6 +6,12 @@ on:
     # Auto-skips if Cloudflare Workers (08:30) or a manual run already succeeded today
     - cron: "47 0 * * *"
   workflow_dispatch:
+    inputs:
+      poster_only_date:
+        description: "Optional: only re-send an existing poster (YYYY-MM-DD); leave empty for full daily run"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -27,6 +33,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
+          POSTER_ONLY_DATE: ${{ inputs.poster_only_date }}
         run: |
           python3 - <<'PY'
           import datetime as dt
@@ -36,9 +43,18 @@ jobs:
           import urllib.request
 
           out_path = os.environ["GITHUB_OUTPUT"]
+          poster_only_date = os.environ.get("POSTER_ONLY_DATE", "").strip()
+          if poster_only_date:
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write("should_run=true\n")
+                  f.write(f"poster_only_path=posters/briefing-{poster_only_date}.png\n")
+              print(f"INFO: Poster-only backfill mode for {poster_only_date}.")
+              raise SystemExit(0)
+
           if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
               with open(out_path, "a", encoding="utf-8") as f:
                   f.write("should_run=true\n")
+                  f.write("poster_only_path=\n")
               print("INFO: Triggered via workflow_dispatch; proceeding with briefing push.")
               raise SystemExit(0)
 
@@ -79,6 +95,7 @@ jobs:
 
           with open(out_path, "a", encoding="utf-8") as f:
               f.write(f"should_run={'true' if should_run else 'false'}\n")
+              f.write("poster_only_path=\n")
           PY
 
       - name: Checkout repository
@@ -92,14 +109,14 @@ jobs:
           python-version: "3.12"
 
       - name: Install CJK fonts for summary poster rendering
-        if: steps.dedup.outputs.should_run == 'true'
+        if: steps.dedup.outputs.should_run == 'true' && steps.dedup.outputs.poster_only_path == ''
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk
 
       - name: Generate and push daily smart sleep briefing to DingTalk
         id: generate
-        if: steps.dedup.outputs.should_run == 'true'
+        if: steps.dedup.outputs.should_run == 'true' && steps.dedup.outputs.poster_only_path == ''
         env:
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
@@ -115,7 +132,7 @@ jobs:
 
       - name: Save sent briefing history and daily poster image
         id: commit_assets
-        if: steps.dedup.outputs.should_run == 'true'
+        if: steps.dedup.outputs.should_run == 'true' && steps.dedup.outputs.poster_only_path == ''
         run: |
           if [ -n "$(git status --porcelain data/sent_history.json posters)" ]; then
             git config user.name "github-actions[bot]"
@@ -127,14 +144,30 @@ jobs:
           else
             echo "INFO: No history or poster changes to commit."
           fi
+
+          POSTER_PATH="${{ steps.generate.outputs.poster_path }}"
+          if [ -z "$POSTER_PATH" ]; then
+            TODAY_POSTER="posters/briefing-$(TZ=Asia/Shanghai date +%Y-%m-%d).png"
+            if [ -s "$TODAY_POSTER" ]; then
+              POSTER_PATH="$TODAY_POSTER"
+              echo "WARN: Recovered poster_path from committed file: $POSTER_PATH"
+            fi
+          fi
+          echo "poster_path=${POSTER_PATH}" >> "$GITHUB_OUTPUT"
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Push daily summary poster image to DingTalk
-        if: steps.dedup.outputs.should_run == 'true' && steps.generate.outputs.poster_path != ''
+        if: steps.dedup.outputs.should_run == 'true' && (steps.dedup.outputs.poster_only_path != '' || steps.generate.outputs.poster_path != '' || steps.commit_assets.outputs.poster_path != '')
         env:
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
           DINGTALK_KEYWORD: ${{ secrets.DINGTALK_KEYWORD }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          POSTER_COMMIT_SHA: ${{ steps.commit_assets.outputs.commit_sha }}
-        run: python3 main.py --send-poster "${{ steps.generate.outputs.poster_path }}"
+          POSTER_COMMIT_SHA: ${{ steps.commit_assets.outputs.commit_sha || github.sha }}
+          TARGET_POSTER_PATH: ${{ steps.dedup.outputs.poster_only_path || steps.generate.outputs.poster_path || steps.commit_assets.outputs.poster_path }}
+        run: |
+          if [ ! -s "$TARGET_POSTER_PATH" ]; then
+            echo "ERROR: Poster file not found: $TARGET_POSTER_PATH" >&2
+            exit 1
+          fi
+          python3 main.py --send-poster "$TARGET_POSTER_PATH"
