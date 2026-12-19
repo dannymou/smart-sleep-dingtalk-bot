@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T08:31:22+08:00",
-  "count": 20,
+  "updated_at": "2026-12-19T08:31:06+08:00",
+  "count": 25,
   "items": [
     {
       "date": "2026-12-16",
@@ -176,6 +176,51 @@
       "source": "证券之星",
       "category": "China Sleep Wearables & Medical",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE90VFNEVDFmQXVkR1RucEZDUl84cTNIandTUjdyaTVhR0gzTDdjTHpfQlA0cGtTQ3lNQTFINnhFa1F6ZERWOXRFTW5sY2Z1cU1pRXpFNkpMMUdaRFFiVkRGd1JUYVQ"
+    },
+    {
+      "date": "2026-12-19",
+      "region": "global",
+      "headline_zh": "Eight Sleep 三年用户前瞻 Pod 6：下一代温控睡眠系统看点",
+      "title": "I've used Eight Sleep for 3 years; here's what I'm most looking forward to in the new Pod 6 - Android Police",
+      "source": "Android Police",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVjVDWGlJUlhzTFJRQWg5NlpRU280bU9vXzUzM1gyVFdMZy1XM3lGcWRDMmV0ZGJlamlmS0dBWTlDMFMzYnBnS2F2QkdLR2VmQWxJYWtxUkZBMS1ZRVRyVkFBQTJMbHY4MGlYeFV4WTg3MmdsVWhDQm1jWDJfRnAyQkotekhjcFNzNmN4VURhNEF0dmp4"
+    },
+    {
+      "date": "2026-12-19",
+      "region": "global",
+      "headline_zh": "Oura 发布 2026 全美各州睡眠状况排名",
+      "title": "The best (and worst) states for sleep in 2026, according to Oura - Axios",
+      "source": "Axios",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBnY2Vsd01jd2dHRERfQ0k4Q1NLLUlkSTZacDlJV3BxTDZOdm1qdTFtcTF2QzF4NFB3eW0zeXhHS1o1dTJkaWhxdkpHTUJ5WTRtQ2JiOGJmd0x2VnQtQzVpRi1vbkZic0dpbjlRUFItYw"
+    },
+    {
+      "date": "2026-12-19",
+      "region": "global",
+      "headline_zh": "睡眠科技从寝具延伸至酒店，优质睡眠成“自我关怀”新消费",
+      "title": "Sleep Tech Expands From Bedding to Hotels as Good Sleep Becomes Self-Care - 스포츠조선",
+      "source": "스포츠조선",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRVhuRHAtcmgydkc5NTJhRjAxUlV2UUZyVVJSaVg2aFhmTXNabXJSSTNnMnF3enloeG16SkU5bDF0QW9BcmUyMS1HdkNjZExvQnRtQ29UTVB5Tzl1WkhWdm8wM1Z2YkdvVXRvcTd1TXdYUUN0cUhiME02VjRleUhuRw"
+    },
+    {
+      "date": "2026-12-19",
+      "region": "china",
+      "headline_zh": "博实结：智能睡眠终端有望成为中短期收入增量",
+      "title": "博实结(301608.SZ)：中短期来看，公司智能车载终端海外业务、智能睡眠终端、创新业务等板块有望带来收入增量 - 证券之星",
+      "source": "证券之星",
+      "category": "China Leading Sleep Brands",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkLXhmOEtXNzN6UTBDTWROeFhJbnd5UVlfTThMUmJOTG5NMFdzejVycXFiSW5wV0d4cWpBMExwRWdxRFg5T1FfVTI1cXpmNUtQdENQVS10bzNERUpIV0cyZ3d1Ykw"
+    },
+    {
+      "date": "2026-12-19",
+      "region": "china",
+      "headline_zh": "脑机接口跨越落地鸿沟：技术狂想与商业闯关并行",
+      "title": "技术狂想VS商业闯关：脑机接口如何跨越落地鸿沟？ - 财联社",
+      "source": "财联社",
+      "category": "China Sleep Wearables & Medical",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1hMURzXzU4Z19leXk3QkhxX1Y4N1JZVlpWUHBpbE9wbnZiMk4zMm9lRFpHR2JvTTVvOEtXemp3NEFTeGlYdmdBNw"
     }
   ]
 }
