@@ -20,6 +20,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -853,6 +854,7 @@ def _render_via_cdp(chrome_bin: str, html_uri: str, output_path: Path, tmp_dir: 
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        start_new_session=True,
     )
     cdp: _SimpleCDPClient | None = None
     try:
@@ -946,16 +948,34 @@ def _render_via_cdp(chrome_bin: str, html_uri: str, output_path: Path, tmp_dir: 
             },
         )
         png_bytes = base64.b64decode(shot["data"])
-        output_path.write_bytes(png_bytes)
+        tmp_out = output_path.with_name(f".{output_path.name}.tmp")
+        tmp_out.write_bytes(png_bytes)
+        os.replace(tmp_out, output_path)
         return height
     finally:
         if cdp is not None:
             cdp.close()
-        proc.terminate()
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+        except Exception:
+            try:
+                proc.terminate()
+            except Exception:
+                pass
         try:
             proc.wait(timeout=5)
         except Exception:
-            proc.kill()
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except Exception:
+                try:
+                    proc.kill()
+                except Exception:
+                    pass
+            try:
+                proc.wait(timeout=3)
+            except Exception:
+                pass
 
 
 def render_briefing_poster(
@@ -987,12 +1007,15 @@ def render_briefing_poster(
     poster_html = build_poster_html(parsed)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="sleep_poster_") as tmp:
+    tmp = tempfile.mkdtemp(prefix="sleep_poster_")
+    try:
         tmp_path = Path(tmp)
         html_file = tmp_path / "poster.html"
         html_file.write_text(poster_html, encoding="utf-8")
         html_uri = html_file.resolve().as_uri()
         height = _render_via_cdp(chrome_bin, html_uri, output_path, str(tmp_path / "chrome_cdp"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
     if not output_path.exists() or output_path.stat().st_size == 0:
         print(f"WARN: Poster screenshot failed to produce {output_path}.", file=sys.stderr)

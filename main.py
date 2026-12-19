@@ -1131,14 +1131,32 @@ def _generate_poster_safe(briefing: str, today: str, today_date: dt.date) -> Pat
         print("WARN: poster module unavailable; skipping poster generation.", file=sys.stderr)
         return None
     poster_path = DEFAULT_POSTERS_DIR / f"briefing-{today}.png"
+    existed_before = poster_path.exists()
+    mtime_before = poster_path.stat().st_mtime_ns if existed_before else 0
+
+    rendered: Path | None = None
     try:
         rendered = render_briefing_poster(briefing, today, poster_path)
-        if rendered and prune_old_posters is not None:
-            prune_old_posters(DEFAULT_POSTERS_DIR, today_date)
-        return rendered
     except Exception as exc:
-        print(f"WARN: Failed generating summary poster: {exc}", file=sys.stderr)
-        return None
+        print(f"WARN: Poster generation raised post-render/runtime error: {exc}", file=sys.stderr)
+        # Recover if atomic PNG write already succeeded before a cleanup error
+        if (
+            poster_path.exists()
+            and poster_path.stat().st_size > 0
+            and (not existed_before or poster_path.stat().st_mtime_ns > mtime_before)
+        ):
+            print(
+                f"INFO: Recovered already-rendered poster file despite cleanup error: {poster_path}",
+                file=sys.stderr,
+            )
+            rendered = poster_path
+
+    if rendered and prune_old_posters is not None:
+        try:
+            prune_old_posters(DEFAULT_POSTERS_DIR, today_date)
+        except Exception as exc:
+            print(f"WARN: Failed pruning old posters (ignored): {exc}", file=sys.stderr)
+    return rendered
 
 
 def _run_send_poster_mode(rel_path: str) -> int:
@@ -1150,7 +1168,8 @@ def _run_send_poster_mode(rel_path: str) -> int:
         print("ERROR: Missing environment variable DINGTALK_WEBHOOK", file=sys.stderr)
         return 1
 
-    today = beijing_today_str()
+    m_date = re.search(r"briefing-(\d{4}-\d{2}-\d{2})\.png$", rel_path.strip())
+    poster_date = m_date.group(1) if m_date else beijing_today_str()
     direct_url = os.environ.get("POSTER_IMAGE_URL", "").strip()
     if direct_url:
         image_url = direct_url
@@ -1166,7 +1185,7 @@ def _run_send_poster_mode(rel_path: str) -> int:
             return 1
         image_url = resolve_poster_public_url(rel_path, repo, sha, custom_base)
 
-    send_poster_to_dingtalk(webhook_url, secret, keyword, image_url, today)
+    send_poster_to_dingtalk(webhook_url, secret, keyword, image_url, poster_date)
     return 0
 
 
