@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T08:31:06+08:00",
-  "count": 25,
+  "updated_at": "2026-12-20T08:31:04+08:00",
+  "count": 30,
   "items": [
     {
       "date": "2026-12-16",
@@ -221,6 +221,51 @@
       "source": "财联社",
       "category": "China Sleep Wearables & Medical",
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1hMURzXzU4Z19leXk3QkhxX1Y4N1JZVlpWUHBpbE9wbnZiMk4zMm9lRFpHR2JvTTVvOEtXemp3NEFTeGlYdmdBNw"
+    },
+    {
+      "date": "2026-12-20",
+      "region": "global",
+      "headline_zh": "USA Today：睡眠追踪器可能漏掉关键睡眠信息",
+      "title": "Waking up exhausted? Your sleep tracker might be missing something - USA Today",
+      "source": "USA Today",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVFZORWs5cF9nbHRvZTNHM1pQT1ViWWdzVlhKNGkxYmlIVHByNllBV2p1X2hBRlNVbjR3eHdTYWt1QkREak44RTFTTHo4VDVNRGEySF9KaFNKMlowaHVtdmtyYnItTGt2X1ZTQWlhN2xIcFdFN1BnekgyWDJON3ZheGgxQXVjSTNWal9PLVdnNnVYWTdmajViODRaU2xGQkx2a2I3bmRDNmY"
+    },
+    {
+      "date": "2026-12-20",
+      "region": "global",
+      "headline_zh": "AI 用 1 亿小时人类脑电波训练，会学到什么？",
+      "title": "What Happens When AI Is Trained on 100 Million Hours of Human Brainwaves? - 36Kr",
+      "source": "36Kr",
+      "category": "Sleep Sensors, Radar & EEG AI",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1hSzR1VjF4OVJJQ1ZqREtjRHRsa0h5Ql9hUldBODJXZDlXRXdfbDBfTGQ2SW5DMHpPR3AxV2JOaHJpa0kwa2dMTGRyNE40aTRKYjFn"
+    },
+    {
+      "date": "2026-12-20",
+      "region": "global",
+      "headline_zh": "Garmin 公布 2026 年平均睡眠分数，用户可横向对比",
+      "title": "Garmin just revealed the average sleep score for 2026 — how do you compare? - Tom's Guide",
+      "source": "Tom's Guide",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNV0o4eE1XYXhmZHZFbUQyQ1VrRVFoalU5UjhKeEd3b0QwSG1fLVo1OWhNZ2E1SVYxSFJYUU15WGU0SmZmc0IxTVlfcGkwQVBFa0c0Ujg1Ti1CRXd4czZvTWlPeFlqOHhFUk9XWFU5dXNLbWJBM0h2QXpXN0RENzVsQndZd3hTbFpkTU1sYzBmclc2Tkt4T0R4clRFUjk3MDdMWHFVcWh2aGRvXzkxMW5valBQb2VEektoX1lnaA"
+    },
+    {
+      "date": "2026-12-20",
+      "region": "china",
+      "headline_zh": "ST喜临门获“床垫（睡得香-2）”外观专利授权",
+      "title": "ST喜临门获得外观专利授权：“床垫（睡得香-2）”_专利_经营动态_数据解析 - 证券之星",
+      "source": "证券之星",
+      "category": "China Leading Sleep Brands",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8xcUMyZDQzQVBid2dzakpIMDhMM1pSdGRBdW9BUDRYdmdCRzR2aldUQzBSMVlTSE9nNjd4dW51WjdYOV9uZ2F2Rjk1SkRScTFGcmRIM0o4c2xKYmJvekdqOHVB"
+    },
+    {
+      "date": "2026-12-20",
+      "region": "china",
+      "headline_zh": "以标准赋能江苏家纺提质升级，解锁好眠“舒适密码”",
+      "title": "专业之光・创新之擎｜解锁好眠“舒适密码” 以标准赋能江苏家纺提质升级 - 紫牛新闻",
+      "source": "紫牛新闻",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9LM29OLTFvSjFDbG5IaU5kcDlWVUZiNXBrRkhROHcxQjBSTnh2UXlvQWpHNUZRODNyeHg4NU9BY3ExRG9NYWU4Q2g4czU4V25hR183MmtMYlhVbGNkWjBiZHpwNkxON3RrMm1NQ0tUVQ"
     }
   ]
 }
