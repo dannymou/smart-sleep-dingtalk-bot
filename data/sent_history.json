@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T08:31:28+08:00",
-  "count": 45,
+  "updated_at": "2026-12-24T08:31:34+08:00",
+  "count": 50,
   "items": [
     {
       "date": "2026-12-16",
@@ -401,6 +401,51 @@
       "source": "36Kr",
       "category": "China Sleep Patents & Clinical",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ueU5hSzJEZnJpTmtUR0NaSTZvb013eEpBclZYN2RDR1ltRXN3YnpCYzJaa3paT3VQNkRsOUJFazBwZFFrVS1RNTVib2pSZw"
+    },
+    {
+      "date": "2026-12-24",
+      "region": "global",
+      "headline_zh": "Hatch 推出无接触式睡眠追踪闹钟，主打“扔掉 Apple Watch”",
+      "title": "Ditch the Apple Watch: Hatch launches a contactless sleep-tracking alarm clock - Mashable",
+      "source": "Mashable",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5EdVpubXFIVEVGR2dEVFpBR19FTUE3SWQ0QnBoSjJrWGMyQmdDSmNjbUVHX2toRjQxVVh4bHhPYVJFenBwbnB1ZVUwNDR5S0xaQlluMFdtNEkyeHdGZjNGZjdTWU1BV3U5VEkzRjhBdDJucmVLQnNZ"
+    },
+    {
+      "date": "2026-12-24",
+      "region": "global",
+      "headline_zh": "Garmin 无屏手环上手：佩戴舒适，但并非真正“免手操作”",
+      "title": "Garmin’s new screen-free band is comfortable, but not hands-free - MySA",
+      "source": "MySA",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPb1JHUkVDZUVUT1VWVG9oUjYzU0pkckI3RTJBMDc0SmdES1Q2dDNWM0x5RngtV0pudm5JN0d3bkdzNlVmSGlTTkRaazVheEpua2FkQTJaem8xLWZjNWdIbVIzUzV3VW43OXZsOXhRemxpR2FXTk0xNUhoTUUzWG9ZR3NuLWc"
+    },
+    {
+      "date": "2026-12-24",
+      "region": "global",
+      "headline_zh": "睡眠追踪器的“睡眠分期”到底有多可信？",
+      "title": "How Much Can You Really Trust Your Sleep Tracker's Sleep Stages? - MindBodyGreen",
+      "source": "MindBodyGreen",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOEhrb3lkOUpVSzdmSkRkZFJzVWpwWFBOR0lJQjAzR05yakw2NG5PMmhGZzlJTHhYX0JhWDFhOG9UdTVxVEcxTXpiWVdTbndlNWFIU05qekpLSGNSTUhRY1VqakVjX3A0czRJelBHZkVoUnVQUWItb3RnMVpYbkdvNG5xQ0VpR0lRdWZmOExXMzQ4bkI2cDEyTXZzUWVLb2ZC"
+    },
+    {
+      "date": "2026-12-24",
+      "region": "china",
+      "headline_zh": "国产智能枕以 AI 调节头部位置，实测打鼾比例下降 29%",
+      "title": "AI调整头部位置后……打鼾比例下降29% - 아시아경제",
+      "source": "아시아경제",
+      "category": "China Smart Sleep Industry",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE43YXlFc0NYN3JtcF8zX3ExY3AtYjlMOGVLV0ZHbklMWVdFNW53MEwxSi0tdHc0X0F1UERFM2ZTOUNJdzFNQi0tSTMxaDlsMVdBc295WElOdkxCMGczbHFvWkhoWDVkenVsLXhheUVacmtFM1o0"
+    },
+    {
+      "date": "2026-12-24",
+      "region": "china",
+      "headline_zh": "BMC 瑞迈特以技术、产品、生态三线并进，补齐院外治疗管理空白",
+      "title": "技术、产品、生态三线并进，BMC瑞迈特2026新布局让院外治疗管理不再留白 - Sohu",
+      "source": "Sohu",
+      "category": "China Sleep Wearables & Medical",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMVN3OURZX1c4dmY4M2Zucm9NaFllYlJLUnE3ejBoYkdVLUU3OXJLQ3BRQ3ZDek1LQkkyelZqUnFpYXc5LXA4QlhQQmc2WVpGdG5KUmFYa2VPLVYyRGdaMklzT1pPdGRVNVJwTWRuMUlfeC1SV2JMVnF5NEFHaFhRR1RuOHJQcEZy"
     }
   ]
 }
