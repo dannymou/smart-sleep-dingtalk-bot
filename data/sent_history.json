@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T08:31:34+08:00",
-  "count": 50,
+  "updated_at": "2026-12-25T08:31:07+08:00",
+  "count": 55,
   "items": [
     {
       "date": "2026-12-16",
@@ -446,6 +446,51 @@
       "source": "Sohu",
       "category": "China Sleep Wearables & Medical",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMVN3OURZX1c4dmY4M2Zucm9NaFllYlJLUnE3ejBoYkdVLUU3OXJLQ3BRQ3ZDek1LQkkyelZqUnFpYXc5LXA4QlhQQmc2WVpGdG5KUmFYa2VPLVYyRGdaMklzT1pPdGRVNVJwTWRuMUlfeC1SV2JMVnF5NEFHaFhRR1RuOHJQcEZy"
+    },
+    {
+      "date": "2026-12-25",
+      "region": "global",
+      "headline_zh": "PeaSmart 获 1490 万美元天使轮，押注 AI 睡眠床垫罩",
+      "title": "PeaSmart raises $14.9M angel round for AI sleep-tech topper - Dealroom",
+      "source": "Dealroom",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQnRVZWJQUGpKemNPeld5aXZoeDktcVpHQkJXblZQUU12dnFHX0VfbkR4ZENxc2tPQll3LXR3dGprT2E2WnJwR1FJN1FxQnMwVGFlZVRMTkZzQW03d1RWUE1xZ3BxUmdCZWN4VldORDJwa0RQU19ZcjZ0NG94ekpaRXo0LVM3eDk1MGE4d29oUUhFckViSVln"
+    },
+    {
+      "date": "2026-12-25",
+      "region": "global",
+      "headline_zh": "Forbes：从 Eight Sleep 到 Ozlo、Simba，睡眠科技正走出“只做追踪”",
+      "title": "Eight Sleep To Ozlo And Simba: How Sleep Tech Is Moving Beyond Tracking - Forbes",
+      "source": "Forbes",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNN3B1Q3ZwWnlTNWxIOUJrM0NXTUdwMVZYcnZhQkxFaVhGOHk4WHQtMVNTVDVOaU1JVDN4eFpLTjIzekJsUkhsYVdtMHpweUpxUFhraTlxdVRYcWZGY283WVNSN1hnS05VNmpEQ3B0dkp4U1I1TUJCX25MNVVPczBEWkVUaFFBZWdSV1FuMWl1aVpiLWdJM1dHdk1DQ2o4QTM3Mmp3eVJ3V3gwZmtweGlKZUNkMGtBRkZrYlJOQUtPR1ZmLXBvOHd3RTV4dEk5X0hHdEg2VQ"
+    },
+    {
+      "date": "2026-12-25",
+      "region": "global",
+      "headline_zh": "研究：司美格鲁肽/替尔泊肽使用者新发睡眠呼吸暂停诊断更少",
+      "title": "Older Medicare patients taking semaglutide or tirzepatide had fewer new sleep apnea diagnoses—but the study does not prove the drugs prevent it - Medical Daily",
+      "source": "Medical Daily",
+      "category": "Patents & FDA Clearance",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeXlLMFlab3l5aGRjWndnb2Y1T3NlR0hGTlY5a1puRDY4bFVLbGs2YjM3enRYQl9WblBKaVhXSnQyRndxckluVXU0SEtVUDV3TC1EdmtvaktCYmRJaDlZNlVBYmk5VjRBcWNZVC0zU0t4V1ZWLTk3YVNkV0xTZHRQSkRGVUZPYVNsOGU2NlZ6NUVYTHV4TU0tbQ"
+    },
+    {
+      "date": "2026-12-25",
+      "region": "china",
+      "headline_zh": "华为发布迄今最薄智能手表 HUAWEI WATCH Air，健康与运动体验全面进阶",
+      "title": "HUAWEI WATCH Air 正式发布：华为迄今最薄智能手表，健康与运动体验全面进阶 - 三联生活周刊",
+      "source": "三联生活周刊",
+      "category": "China Sleep Wearables & Medical",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBJRkdkdnZoZU5tN21GQXQ5TEdqRWRVTHFMZzRNTm5NVGNQN0N1NmR4TUt3ZDg1UXVnREpWZUVUUlZmYXdZOWpxVV95VTNDN1JfMkJYT1gzd2VWSGwwQ2c0Tkk4Y2ZHRVJta0h4UjZ3"
+    },
+    {
+      "date": "2026-12-25",
+      "region": "china",
+      "headline_zh": "研究：戴不住呼吸机的 OSA 患者，或迎来新的治疗选择",
+      "title": "研究发现：戴不住呼吸机的患者，睡眠呼吸暂停治疗或有新选择 - QQ News",
+      "source": "QQ News",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBoVnVvdjN6dHE0aldzRV95SUwyMHdsTTdzaE9jSTdac2ZuNWpBRDBXVHFJYnZhY0huQTJuTkY1MjBBRW44S2hYZmVQZklncUpyVy1xWFdB"
     }
   ]
 }
