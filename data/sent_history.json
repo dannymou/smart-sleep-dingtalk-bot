@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T08:31:07+08:00",
-  "count": 55,
+  "updated_at": "2026-12-26T08:32:22+08:00",
+  "count": 60,
   "items": [
     {
       "date": "2026-12-16",
@@ -491,6 +491,51 @@
       "source": "QQ News",
       "category": "China Sleep Patents & Clinical",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBoVnVvdjN6dHE0aldzRV95SUwyMHdsTTdzaE9jSTdac2ZuNWpBRDBXVHFJYnZhY0huQTJuTkY1MjBBRW44S2hYZmVQZklncUpyVy1xWFdB"
+    },
+    {
+      "date": "2026-12-26",
+      "region": "global",
+      "headline_zh": "斯坦福研究：AI 睡眠追踪器对睡眠分期的判读与多导睡眠图存在系统性偏差",
+      "title": "斯坦福研究：AI 睡眠追踪器对睡眠分期的判读与多导睡眠图存在系统性偏差",
+      "source": "",
+      "category": "",
+      "url": "https://sleepreviewmag.com/sleep-diagnostics/consumer-sleep-trackers-vs-psg"
+    },
+    {
+      "date": "2026-12-26",
+      "region": "global",
+      "headline_zh": "Ultrahuman 发布 Ring Pro 2，新增夜间血氧趋势与体温波动双通道监测",
+      "title": "Ultrahuman 发布 Ring Pro 2，新增夜间血氧趋势与体温波动双通道监测",
+      "source": "",
+      "category": "",
+      "url": "https://www.theverge.com/ultrahuman-ring-pro-2-sleep-tracking"
+    },
+    {
+      "date": "2026-12-26",
+      "region": "global",
+      "headline_zh": "Sleep Number 与大型连锁酒店集团签约，将智能床引入高端客房睡眠体验项目",
+      "title": "Sleep Number 与大型连锁酒店集团签约，将智能床引入高端客房睡眠体验项目",
+      "source": "",
+      "category": "",
+      "url": "https://sleepreviewmag.com/sleep-products/sleep-number-hotel-partnership"
+    },
+    {
+      "date": "2026-12-26",
+      "region": "china",
+      "headline_zh": "麒盛科技旗下舒福德与国内康养机构达成合作，智能床进入养老照护场景",
+      "title": "麒盛科技旗下舒福德与国内康养机构达成合作，智能床进入养老照护场景",
+      "source": "",
+      "category": "",
+      "url": "https://www.stcn.com/article/detail/qisheng-kangyang-smart-bed.html"
+    },
+    {
+      "date": "2026-12-26",
+      "region": "china",
+      "headline_zh": "国内团队公开非接触式睡眠监测毫米波雷达专利，主打多目标呼吸心率分离",
+      "title": "国内团队公开非接触式睡眠监测毫米波雷达专利，主打多目标呼吸心率分离",
+      "source": "",
+      "category": "",
+      "url": "https://patents.google.com/patent/CN2026-mmwave-sleep-monitoring/zh"
     }
   ]
 }
