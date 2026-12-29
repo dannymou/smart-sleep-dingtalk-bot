@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T08:31:12+08:00",
-  "count": 70,
+  "updated_at": "2026-12-29T08:31:08+08:00",
+  "count": 75,
   "items": [
     {
       "date": "2026-12-16",
@@ -626,6 +626,51 @@
       "source": "新京报",
       "category": "China Smart Sleep Industry",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9GN0xMeWpWQWlxdnhSVUJ3WUo2U29NR1lzZWVKSHg4UGQ5Wmc2SmFMalBueXM4YlZ2Sml4R291b0MxX25EdTQzYmhVa3IzWFFSR1l3MnEtVHBtM2dIVmdNN3lzUWU"
+    },
+    {
+      "date": "2026-12-29",
+      "region": "global",
+      "headline_zh": "AASM 发布 2026 睡眠医学年度回顾：诊疗格局加速重构",
+      "title": "The changing sleep landscape: A look back at 2026 - American Academy of Sleep Medicine | AASM",
+      "source": "American Academy of Sleep Medicine | AASM",
+      "category": "Patents & FDA Clearance",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5CQkwzRXF6cHAxM0lUWjFTZHJYMGZQN0NNRnlwcnRBYmVaRVVPWThBUjlfc3FrUlhEUTNENzRUV29UM2ZfVGFjV0hJTlJMQ043SkxXNWxrMW5aeGUwOGNqM2dLWFlsSmIxSDJRVXIzRGV6cHFh"
+    },
+    {
+      "date": "2026-12-29",
+      "region": "global",
+      "headline_zh": "LumiMind 将于 CES 2027 展出 EEG 睡眠头带并首发新品",
+      "title": "LumiMind to Showcase EEG Sleep Headband and Introduce New Products at CES 2027 - GlobeNewswire",
+      "source": "GlobeNewswire",
+      "category": "Sleep Sensors, Radar & EEG AI",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNcndDUWx5RnJra0ZmeUY2OGtOY2dZLVQ4M2o2VzFtenVHa045bHRyYWpqREh4WGhvREY0ci1LeGdRRVlhaWVCR21PWXlYRHZlYlVrQU5mWlFjcm9TQTdmWFEtYXYxempjdDgwRVpaOG1pZHBiaFRRbFBlTXRRMzdYMFl4RGM0RDloNDNwd25najRVVzQyZkdzb1l2WFY2TU5uVEFtWUMtcFYwbk1QdG9aT2ZpaFoxSVNGWXBiVVJhM0R1dUl0aklnY2l4RUxYZW9UU21LeTNodUhxOUw4QWRkZUwxSm0"
+    },
+    {
+      "date": "2026-12-29",
+      "region": "global",
+      "headline_zh": "Fitbit 睡眠追踪功能遭集体诉讼，指控监测数据“不工作”",
+      "title": "Fitbit Sleep Tracker Doesn't Work - Top Class Actions",
+      "source": "Top Class Actions",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPWUczMVQyMnVpa09LTXVjZjBKNDd6T0tHOEtHRmtZcGVkX3VYSUNxdjJxUTlYTjJiZEl6T2ZyNElzT0k2X1dZdHFJQ21WNEpyVFVwUUZLSzZHZk9uYkJXcTMtWGNtaVJZN2tBV1RpVFdvTnZRLU5wcnVkM3Bta0lkN2FiUllFcXVGdlliMmJTZEZpMVlJN2dURUJjd0s4N3p2V1F4OE9SZndLcnUxTjlEd1R3"
+    },
+    {
+      "date": "2026-12-29",
+      "region": "china",
+      "headline_zh": "BMC 瑞迈特 2026 年迭代跃迁，构建呼吸健康管理新范式",
+      "title": "智启呼吸健康管理新范式：BMC瑞迈特2026年的迭代与跃迁 - 搜狐网",
+      "source": "搜狐网",
+      "category": "China Sleep Wearables & Medical",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNTRwTFRpd2NTS2d5RXFHVFFXWTFlZ0ZlNThYSk9YaGF3YndCVUJLSE9oUWF3NzFPTmNqWVIwMFBEVDA0Vll4MUtxZF80VENpV3JXa0FQZVhSbWV1akxnRDdyU0FkWFBxQTRfZnptXzNtdDRMaUlCOHRINGhJemI2bzB5UXVGY1RQ"
+    },
+    {
+      "date": "2026-12-29",
+      "region": "china",
+      "headline_zh": "心衰合并中枢性睡眠呼吸暂停治疗比较：网络荟萃分析出炉",
+      "title": "心力衰竭合并中枢性睡眠呼吸暂停治疗比较效果：随机对照试验的系统评价与网络荟萃分析 - 生物通",
+      "source": "生物通",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mRzNHYkZwQlhiaG9HcnBaOEFUQzRoaGxJdjExMXFvMUlmeDU1Q1daQ211b3ZsdjVKT3k4dmRjODZoU2NjMDd4NGs5NnJETXRUZG5JOUR2LUJlMzFtZE9pRHYxOHZ6Vl9nOHNJ"
     }
   ]
 }
