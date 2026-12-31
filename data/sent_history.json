@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T08:31:13+08:00",
-  "count": 80,
+  "updated_at": "2026-12-31T08:31:09+08:00",
+  "count": 85,
   "items": [
     {
       "date": "2026-12-16",
@@ -716,6 +716,51 @@
       "source": "紫牛新闻",
       "category": "China Sleep Wearables & Medical",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBPZHd3R1JkalFxQUxYcVMyYkx2ckpQTUhqd09VUWNvSU94QnNmdFpOT1FOZHJSVjdYa2FqVmFua3gyZWxYbWZRMzFaTVkwVkp6LUFENEpvOVZQbGRNQ2NBc3ZVc3pGQ3RZ"
+    },
+    {
+      "date": "2026-12-31",
+      "region": "global",
+      "headline_zh": "CES 2027 新品：AI 驱动唤醒灯瞄准“告别贪睡”",
+      "title": "Want to stop hitting snooze? This new AI powered wake up light launching at CES 2027 can help you do just that - Tom's Guide",
+      "source": "Tom's Guide",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNMlVfTEZPQkxUbHpEUjBkWWxmazhvaVluRU1wZWZaZnVOLXFFWEdSNUI2X3Vndmk4ZzVGNmJJZHZISGtUWTNvdWUxbW9CMzhWM2JOcGtHWXRjMGRtSHNRcXBxUWptOERHeTVXUWRDTEMyajZwOXE0NzBjTUIzSV9Zc255aHdsaGV2dUxmclJLd1JXYWZmX0lhSmFYRUZuUDNCSmRxQV9OUmVxYTZWa0Z6Zm5kTkNwYWY0Y2xxRGJYbi1RT0V5XzVuM01uVGdoYWkzSmtBX0R2VEpveExXV2dKZmpuVFdONkx5eU55Yms4U3c2b0xRMFo2LVlQOEZRYlNaS1k3Sm1oMnFKY3BCN280Z0VOOTA2bldJSkNHSQ"
+    },
+    {
+      "date": "2026-12-31",
+      "region": "global",
+      "headline_zh": "MedPage Today：消费级睡眠追踪器在睡眠分期判读上表现不佳",
+      "title": "Consumer Sleep Tracking Wearables Disappoint on Determining Sleep Phases - MedPage Today",
+      "source": "MedPage Today",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5oTTJwY0dwWXlrd2wzNHpUbjhmZ1FITlJlZ1h3c253OXh1TnNGMUZwNFhjM0g3V0h4a0FpY3o5bk1YWk1XQnZ0SVFHb1BlS1RrZzJnSF9NbWVpV1BVMEN1NEFOejV5WlM5Zzh0YXBuNA"
+    },
+    {
+      "date": "2026-12-31",
+      "region": "global",
+      "headline_zh": "Wis Medical 推出 AI 睡眠贴片，居家同步追踪 4 项生理信号",
+      "title": "Wis Medical’s AI Sleep Patch Tracks 4 Signals at Home - shattered.io",
+      "source": "shattered.io",
+      "category": "Sleep Sensors, Radar & EEG AI",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSEliWGNKdUl1S0Q1c0VTazlkOENZb2k4T0tPOVd5X0JwLUROTFpPa2o3NDFTSHFQSDZaamgweFVBUGhkdXlZS051N1dOZl9ncmYzSVRvN3RIWUU2dEFaRHhXWl9BTGhvLWZ5UGpKRS1IT0pHNmZxQ0NLdXU2X2Q4eUhNV2xXQjRlZHp4Z3JndEVkWlk"
+    },
+    {
+      "date": "2026-12-31",
+      "region": "china",
+      "headline_zh": "中国西宁单中心研究：OSA 夜间氧合与室间隔厚度显著相关",
+      "title": "阻塞性睡眠呼吸暂停成人呼吸暂停低通气指数及夜间氧合与室间隔厚度的关联：中国西宁单中心回顾性横断面研究 - 生物通",
+      "source": "生物通",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9HMjhCYUVFZmNCd3pIMTloVVNxY2lJcW9pRlJoRXQzRDFTVW01VFo0SWppQWpUbUZPU2VHQWVLYWZIdG83a0I5cVpXMjVCd18xLXN5a3JTODJqTWxQWkhDTnMzUGxmUFBQVGZldnhn"
+    },
+    {
+      "date": "2026-12-31",
+      "region": "china",
+      "headline_zh": "尊界 V800 OTA 升级：深度助眠之外新增两种座舱模式",
+      "title": "深度助眠之外再添两模式，尊界V800 OTA升级持续拓展私享座舱边界 - 汽车之家",
+      "source": "汽车之家",
+      "category": "China Sleep Wearables & Medical",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB6dHIzcm9lOVJaVDg1clZrNlpSVE9hTjRNeDc5WjFkSjJCT1pBXy1xVjZqTU9FYnpFSDZRYjg3QU1ORzRwRllyTi12TlBpWTlLYmxpVkNrNlVhem8"
     }
   ]
 }
