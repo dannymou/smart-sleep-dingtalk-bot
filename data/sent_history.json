@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T08:31:04+08:00",
-  "count": 90,
+  "updated_at": "2027-01-02T08:31:06+08:00",
+  "count": 95,
   "items": [
     {
       "date": "2026-12-16",
@@ -806,6 +806,51 @@
       "source": "凤凰网财经",
       "category": "China Sleep Wearables & Medical",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9PZ2RRUWtFeG9LV1lyNklxUHZMa19OZ3lTRHowejVzRVB1YzUyMHdpU0w2eTlMNlF1VHcwY1pXWlZyc2hJN3duT2xkYmhWMjdI"
+    },
+    {
+      "date": "2027-01-02",
+      "region": "global",
+      "headline_zh": "Synavelle 将于 CES 2027 发布 S1 脑电睡眠耳塞，实时读取脑波调节助眠声场",
+      "title": "CES 2027: Synavelle to launch new earbuds that adapt to your brainwaves and improve sleep - Tom's Guide",
+      "source": "Tom's Guide",
+      "category": "Smart Beds & Sleep Wearables",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUzJnakZ3Wm94RENvd1RFZ01aamxMcUY0NGc2TWQzb2l0MXQtNTlad3d3eEhTTG9xUklidzRkRUhuOTlNQTBFQXZ6WnhZVWMwRFpoblJqUG5ZcDVwVmtXMzZPVDNsZk4zbTVTQWZWNEpmQVZseWtyY08zLVhtNHJoX0U4TEp0bzJoTGVlOFg3dUJRbEQ5WjhJLVdYY2c1NlFETlYxWHNHVkhMX1R1bmQtUl9VWG1EcXgzU1N3MVBjdTZMR1o2bWY2enRkQ2NsQWc"
+    },
+    {
+      "date": "2027-01-02",
+      "region": "global",
+      "headline_zh": "Synavelle S1 脑电睡眠耳塞 CES 2027 前瞻：以脑波闭环替代固定白噪音",
+      "title": "Synavelle S1 EEG Sleep Earbuds Preview at CES 2027 - Gizmo Times",
+      "source": "Gizmo Times",
+      "category": "Sleep Sensors, Radar & EEG AI",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWWFwTkgwbTRsY1dudnVFOFhDdjh1UWo0Y1BfNW9ua0ZKdkpoa3Qwb2VJOXF0M3BuSFpJNnctYVVfTlFjbUdqejA5ejVhMzNqOW9pYzNZNi0wVGZhSVJ1UXl6bVBSSWZXT2NEaXhkWnVTaHdueTFfb0dqZ0VMbUpRZ2lmdw"
+    },
+    {
+      "date": "2027-01-02",
+      "region": "global",
+      "headline_zh": "TechCrunch 对比 Oura Ring 5 与 RingConn Gen 3：睡眠戒指进入“体积与续航”双线竞争",
+      "title": "Treating yourself after the holidays? How Oura Ring 5 and RingConn Gen 3 compare - TechCrunch",
+      "source": "TechCrunch",
+      "category": "Global Sleep Leaders",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUnFkMkRGeGJQS29KcExyVWVmaU5JZ1ZzYmN2clBubzVSZXFqcnFMX3lOU3lOMGUtUVg2RjJqMlBLdmk1UXNyU1B3elRwdjJXYW14ZTFxLUM4M0RiNUlpUEpDN0tXNUUyaDBrRGViNkc3YjFDbHNnakJnWW5IU005VzBuRlJ6SWxkdlhEM2FlY2FMSjRQUlQ0dG1iWTVBbm5iUlpQenpRSkN2aTNQWTI1WWM0WDc"
+    },
+    {
+      "date": "2027-01-02",
+      "region": "china",
+      "headline_zh": "阿维塔 T09 盲订启动，以“26 分钟科学小睡”重构座舱舒适标准",
+      "title": "阿维塔T09盲订启动，以26分钟科学小睡重构座舱舒适标准 - 汽车之家",
+      "source": "汽车之家",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlTzdrdjh6UVRfS21nTDRMY2VTSzJxRE82c195ZHRsOGFxdHZZcHpEam02MkY1cWJhQ09GbFQ3WG9qbm9MZUFkT2J6VHVIb2Z6dkhEUEprQVJTamc"
+    },
+    {
+      "date": "2027-01-02",
+      "region": "china",
+      "headline_zh": "国内研究：疑似 OSA 成人睡眠卫生指数与疾病严重程度、BMI 显著相关",
+      "title": "疑似阻塞性睡眠呼吸暂停成人睡眠卫生指数（SHI）与疾病严重程度及体重指数的横断面关联评估 - 生物通",
+      "source": "生物通",
+      "category": "China Sleep Patents & Clinical",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91UmJMWUtmWkVuandySlRNWlI1NnhRdTVCd193VTR4RjhSLU90LV9VNjE2Y2ZyTUZfdS14c3oxQTVsOTJPcnZsNFJxZGpqRU1GZ2F0V1d0ZmRFQVJUMXlWVXRVTXFjQnpRcXNYVVlB"
     }
   ]
 }
